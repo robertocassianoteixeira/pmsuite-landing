@@ -115,6 +115,40 @@ section{padding:72px 0;}
 .faq details[open] summary::after{content:"–";}
 .faq p{font-size:14px;color:var(--text2);margin-top:8px;}
 
+/* Pedido de teste */
+.teste{background:var(--navy);color:#fff;padding:72px 0;}
+.teste-g{display:grid;grid-template-columns:.9fr 1.1fr;gap:44px;align-items:start;}
+.teste h2{font-size:28px;font-weight:700;line-height:1.25;margin-bottom:12px;}
+.teste .lead{color:#c9d8e6;font-size:15.5px;margin-bottom:22px;}
+.teste ul{list-style:none;display:flex;flex-direction:column;gap:10px;font-size:14px;color:#dbe6f0;}
+.teste li{display:flex;gap:10px;align-items:flex-start;}
+.teste li i{color:var(--green);font-size:18px;margin-top:2px;}
+.teste .alt-c{font-size:13px;color:#93a9bd;margin-top:22px;}
+.teste .alt-c a{color:#c9d8e6;}
+.form{background:#fff;color:var(--text);border-radius:14px;padding:24px;box-shadow:0 18px 50px rgba(0,0,0,.35);}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.f{display:flex;flex-direction:column;gap:5px;min-width:0;}
+.f.full{grid-column:1/-1;}
+.f label{font-size:12.5px;font-weight:600;color:var(--text2);}
+.f label span{font-weight:400;color:var(--text3);}
+.f input,.f select{font:inherit;font-size:14px;padding:10px 11px;border:1px solid rgba(0,0,0,.2);border-radius:8px;background:#fff;color:var(--text);width:100%;min-width:0;}
+.f input:focus,.f select:focus{outline:2px solid var(--sky);outline-offset:1px;border-color:var(--sky);}
+.f.erro input,.f.erro select{border-color:var(--red);}
+.f .msg{font-size:12px;color:var(--red);display:none;}
+.f.erro .msg{display:block;}
+.aceite{display:flex;gap:9px;align-items:flex-start;font-size:13px;color:var(--text2);line-height:1.5;}
+.aceite input{width:17px;height:17px;margin-top:2px;flex-shrink:0;}
+.f.erro .aceite{color:var(--red);}
+.isca{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;}
+.form .btn{width:100%;margin-top:16px;border:none;font-family:inherit;}
+.form .btn[disabled]{opacity:.6;cursor:default;}
+.form-erro{display:none;margin-top:12px;font-size:13px;color:var(--red);background:#FCEBEB;border-radius:8px;padding:10px 12px;}
+.form-ok{text-align:center;padding:26px 8px;}
+.form-ok i{font-size:44px;color:var(--green);}
+.form-ok h3{font-size:19px;margin:10px 0 8px;}
+.form-ok p{font-size:14px;color:var(--text2);}
+.form-rod{font-size:12px;color:var(--text3);margin-top:12px;text-align:center;}
+
 /* CTA final e rodapé */
 .final{background:var(--navy);color:#fff;text-align:center;padding:68px 20px;}
 .final h2{font-size:28px;font-weight:700;margin-bottom:10px;}
@@ -127,12 +161,15 @@ footer a:first-child{margin-left:0;}
 footer a:hover{color:#fff;}
 
 @media(max-width:860px){
-  .hero-g{grid-template-columns:1fr;}
+  .hero-g,.teste-g{grid-template-columns:1fr;}
   .g3,.sec{grid-template-columns:1fr 1fr;}
   .menu a.lk{display:none;}
 }
 @media(max-width:560px){
-  .g3,.g2,.sec{grid-template-columns:1fr;}
+  .g3,.g2,.sec,.fg{grid-template-columns:1fr;}
+  .teste{padding:52px 0;}
+  .teste h2{font-size:23px;}
+  .form{padding:18px;}
   .hero{padding:44px 0 52px;}
   .hero h1{font-size:30px;}
   .sh h2,.final h2{font-size:23px;}
@@ -166,10 +203,10 @@ footer a:hover{color:#fff;}
       <h1>O rumo de cada projeto e de cada produto, sem correr atrás de status</h1>
       <p class="lead">Quem executa atualiza direto no Rudder PM. O PMO e o PO acompanham entrega, execução, tempo e custos em uma tela, com alertas e status report prontos para a reunião.</p>
       <div class="cta">
-        <a class="btn btn-p" href="mailto:contato@rudderpm.com.br?subject=Demonstra%C3%A7%C3%A3o%20do%20Rudder%20PM"><i class="ti ti-calendar-event"></i>Solicitar demonstração</a>
+        <a class="btn btn-p" href="#teste"><i class="ti ti-rocket"></i>Testar por 30 dias</a>
         <a class="btn btn-s" href="#como-funciona">Ver como funciona</a>
       </div>
-      <p class="note">Teste por 30 dias com a sua equipe. 100% web, em português.</p>
+      <p class="note">Sem cartão de crédito. 100% web, em português.</p>
     </div>
     <div>
       <div class="panel" aria-label="Exemplo do painel de andamento de um projeto">
@@ -287,18 +324,44 @@ footer a:hover{color:#fff;}
       <details><summary>O responsável pela atividade precisa de usuário e senha?</summary><p>Não. Ele atualiza pelo link recebido por e-mail. Para ver todas as atividades dele em um só lugar, entra no painel do responsável com um código enviado por e-mail e o app autenticador, também sem senha.</p></details>
       <details><summary>Consigo aproveitar o cronograma que já tenho no Excel?</summary><p>Sim. Você importa a planilha e confere o resultado antes de confirmar. Depois, também pode atualizar várias atividades de uma vez pelo Excel.</p></details>
       <details><summary>Serve para produtos, e não só para projetos?</summary><p>Sim. Produtos têm roadmap de atividades, sprints, demandas e receita, e aparecem no mesmo portfólio dos projetos.</p></details>
-      <details><summary>Como começo a usar?</summary><p>Peça uma demonstração. Criamos o ambiente da sua empresa com 30 dias de teste e acompanhamos a configuração inicial.</p></details>
+      <details><summary>Como começo a usar?</summary><p>Preencha o <a href="#teste">pedido de teste</a>. Conferimos os dados, criamos o ambiente da sua empresa com 30 dias de teste e enviamos o acesso ao e-mail informado.</p></details>
       <details><summary>Fornecedores externos podem participar?</summary><p>Sim. Eles entram como responsáveis pelas atividades, veem só o que está em seu nome e não ocupam uma licença de usuário.</p></details>
     </div>
   </div>
 </section>
 
-<div class="final">
-  <h2>Veja o Rudder PM com os seus projetos</h2>
-  <p>Demonstração guiada e 30 dias de teste com a sua equipe.</p>
-  <div class="cta">
-    <a class="btn btn-p" href="mailto:contato@rudderpm.com.br?subject=Demonstra%C3%A7%C3%A3o%20do%20Rudder%20PM"><i class="ti ti-calendar-event"></i>Solicitar demonstração</a>
-    <a class="btn btn-s" href="https://rudderpm.com.br/"><i class="ti ti-login-2"></i>Já sou cliente: entrar</a>
+<div class="teste" id="teste">
+  <div class="wrap teste-g">
+    <div>
+      <h2>Teste o Rudder PM por 30 dias</h2>
+      <p class="lead">Conte quem é a sua empresa. Conferimos os dados, criamos o ambiente e enviamos o acesso ao e-mail informado.</p>
+      <ul>
+        <li><i class="ti ti-circle-check"></i><span>Sem cartão de crédito e sem instalação.</span></li>
+        <li><i class="ti ti-circle-check"></i><span>Ambiente só da sua empresa, com os seus projetos e produtos.</span></li>
+        <li><i class="ti ti-circle-check"></i><span>Apoio na configuração inicial, em português.</span></li>
+      </ul>
+      <p class="alt-c">Prefere ver uma demonstração antes? <a href="mailto:contato@rudderpm.com.br?subject=Demonstra%C3%A7%C3%A3o%20do%20Rudder%20PM">Fale com a gente</a>. Já é cliente? <a href="https://rudderpm.com.br/">Entrar</a>.</p>
+    </div>
+    <div class="form" id="trial-box">
+      <form id="trial-form" novalidate>
+        <div class="fg">
+          <div class="f full" data-c="empresa_nome"><label for="t-empresa">Empresa</label><input id="t-empresa" name="empresa_nome" type="text" maxlength="120" autocomplete="organization" required><span class="msg">Informe o nome da empresa.</span></div>
+          <div class="f" data-c="cnpj"><label for="t-cnpj">CNPJ</label><input id="t-cnpj" name="cnpj" type="text" maxlength="18" placeholder="00.000.000/0000-00" autocomplete="off" required><span class="msg">CNPJ inválido.</span></div>
+          <div class="f" data-c="telefone"><label for="t-fone">Telefone / WhatsApp</label><input id="t-fone" name="telefone" type="tel" maxlength="20" placeholder="(11) 90000-0000" autocomplete="tel" required><span class="msg">Informe DDD e número.</span></div>
+          <div class="f" data-c="responsavel_nome"><label for="t-nome">Seu nome</label><input id="t-nome" name="responsavel_nome" type="text" maxlength="120" autocomplete="name" required><span class="msg">Informe o seu nome.</span></div>
+          <div class="f" data-c="cargo"><label for="t-cargo">Cargo <span>(opcional)</span></label><input id="t-cargo" name="cargo" type="text" maxlength="80" autocomplete="organization-title"><span class="msg">Texto longo demais.</span></div>
+          <div class="f full" data-c="email"><label for="t-email">E-mail corporativo</label><input id="t-email" name="email" type="email" maxlength="200" autocomplete="email" required><span class="msg">Informe um e-mail válido.</span></div>
+          <div class="f" data-c="segmento"><label for="t-seg">Segmento <span>(opcional)</span></label><select id="t-seg" name="segmento"><option value="">Selecione</option><option>Saúde</option><option>Benefícios</option><option>Consultoria</option><option>Serviços</option><option>Indústria</option><option>Varejo</option><option>Tecnologia</option><option>Financeiro</option><option>Educação</option><option>Setor público</option><option>Outro</option></select><span class="msg">Escolha uma opção.</span></div>
+          <div class="f" data-c="porte"><label for="t-porte">Colaboradores <span>(opcional)</span></label><select id="t-porte" name="porte"><option value="">Selecione</option><option>Até 50</option><option>51 a 200</option><option>201 a 1.000</option><option>Mais de 1.000</option></select><span class="msg">Escolha uma opção.</span></div>
+          <div class="f full" data-c="como_conheceu"><label for="t-como">Como conheceu o Rudder PM? <span>(opcional)</span></label><input id="t-como" name="como_conheceu" type="text" maxlength="200"><span class="msg">Texto longo demais.</span></div>
+          <div class="isca" aria-hidden="true"><label for="t-site">Site</label><input id="t-site" name="site" type="text" tabindex="-1" autocomplete="off"></div>
+          <div class="f full" data-c="aceite"><label class="aceite" style="font-weight:400;"><input id="t-aceite" name="aceite" type="checkbox" required><span>Li e aceito os <a href="https://rudderpm.com.br/termos.html" target="_blank" rel="noopener">Termos de Uso</a>, a <a href="https://rudderpm.com.br/privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a> e o <a href="https://rudderpm.com.br/dpa.html" target="_blank" rel="noopener">Acordo de Tratamento de Dados</a>.</span></label><span class="msg">Marque o aceite para enviar.</span></div>
+        </div>
+        <button class="btn btn-b" type="submit" id="trial-enviar"><i class="ti ti-send"></i>Pedir meu teste</button>
+        <div class="form-erro" id="trial-erro" role="alert"></div>
+        <p class="form-rod">Usamos estes dados só para criar e acompanhar o seu teste.</p>
+      </form>
+    </div>
   </div>
 </div>
 
@@ -309,5 +372,121 @@ footer a:hover{color:#fff;}
   </div>
 </footer>
 
+<script>
+(function () {
+  /* Durante a validação da landing, os pedidos vão para o banco de TESTE (staging).
+     Na virada para produção, trocar pelo endereço da produção. */
+  var ENDPOINT = 'https://pszgsthvbkbrhxfqkkwd.supabase.co/functions/v1/solicitar-trial';
+  var ACEITE_VERSAO = '2026-10-14'; // data da última atualização dos Termos
+
+  var form = document.getElementById('trial-form');
+  if (!form) return;
+  var btn = document.getElementById('trial-enviar');
+  var erro = document.getElementById('trial-erro');
+
+  function cnpjLimpo(v) { return String(v || '').toUpperCase().replace(/[^0-9A-Z]/g, ''); }
+  /* CNPJ numérico e alfanumérico: 12 letras ou dígitos + 2 dígitos verificadores */
+  function cnpjValido(v) {
+    var c = cnpjLimpo(v);
+    if (!/^[0-9A-Z]{12}[0-9]{2}$/.test(c) || /^(.)\1{13}$/.test(c)) return false;
+    var pesos = [6, 5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2];
+    function dv(n) {
+      var soma = 0;
+      for (var i = 0; i < n; i++) soma += (c.charCodeAt(i) - 48) * pesos[i + (13 - n)];
+      var r = soma % 11;
+      return r < 2 ? 0 : 11 - r;
+    }
+    return dv(12) === c.charCodeAt(12) - 48 && dv(13) === c.charCodeAt(13) - 48;
+  }
+  function fmtCnpj(v) {
+    var c = cnpjLimpo(v);
+    return c.length === 14 ? c.slice(0, 2) + '.' + c.slice(2, 5) + '.' + c.slice(5, 8) + '/' + c.slice(8, 12) + '-' + c.slice(12) : v;
+  }
+  function foneLimpo(v) {
+    var d = String(v || '').replace(/[^0-9]/g, '');
+    return d.length > 11 && d.slice(0, 2) === '55' ? d.slice(2) : d;
+  }
+  function fmtFone(v) {
+    var d = foneLimpo(v);
+    if (d.length === 11) return '(' + d.slice(0, 2) + ') ' + d.slice(2, 7) + '-' + d.slice(7);
+    if (d.length === 10) return '(' + d.slice(0, 2) + ') ' + d.slice(2, 6) + '-' + d.slice(6);
+    return v;
+  }
+  function marcar(campo, sim) {
+    var f = form.querySelector('.f[data-c="' + campo + '"]');
+    if (f) f.classList.toggle('erro', !!sim);
+    return f;
+  }
+  function avisar(msg) { erro.textContent = msg || ''; erro.style.display = msg ? 'block' : 'none'; }
+
+  var el = function (id) { return document.getElementById(id); };
+  el('t-cnpj').addEventListener('blur', function () { this.value = fmtCnpj(this.value); });
+  el('t-fone').addEventListener('blur', function () { this.value = fmtFone(this.value); });
+  form.addEventListener('input', function (ev) {
+    var f = ev.target.closest ? ev.target.closest('.f') : null;
+    if (f) f.classList.remove('erro');
+    avisar('');
+  });
+
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    avisar('');
+    var d = {
+      empresa_nome: el('t-empresa').value.trim(),
+      cnpj: el('t-cnpj').value.trim(),
+      telefone: foneLimpo(el('t-fone').value),
+      responsavel_nome: el('t-nome').value.trim(),
+      cargo: el('t-cargo').value.trim(),
+      email: el('t-email').value.trim().toLowerCase(),
+      segmento: el('t-seg').value,
+      porte: el('t-porte').value,
+      como_conheceu: el('t-como').value.trim(),
+      site: el('t-site').value,
+      aceite: el('t-aceite').checked,
+      aceite_versao: ACEITE_VERSAO
+    };
+    var ruins = [];
+    if (d.empresa_nome.length < 2) ruins.push('empresa_nome');
+    if (!cnpjValido(d.cnpj)) ruins.push('cnpj');
+    if (!/^[0-9]{10,13}$/.test(d.telefone)) ruins.push('telefone');
+    if (d.responsavel_nome.length < 2) ruins.push('responsavel_nome');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) ruins.push('email');
+    if (!d.aceite) ruins.push('aceite');
+    ['empresa_nome', 'cnpj', 'telefone', 'responsavel_nome', 'email', 'aceite'].forEach(function (c) { marcar(c, ruins.indexOf(c) >= 0); });
+    if (ruins.length) {
+      var prim = marcar(ruins[0], true);
+      var inp = prim && prim.querySelector('input,select');
+      if (inp) inp.focus();
+      return;
+    }
+    btn.disabled = true;
+    var rotulo = btn.innerHTML;
+    btn.innerHTML = 'Enviando…';
+    fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { status: r.status, corpo: j }; }); })
+      .then(function (r) {
+        if (r.status === 200 && r.corpo && r.corpo.ok) {
+          document.getElementById('trial-box').innerHTML =
+            '<div class="form-ok" role="status"><i class="ti ti-circle-check"></i><h3>Pedido recebido</h3>' +
+            '<p>Vamos conferir os dados e enviar o acesso para <b></b>. Se precisar, escreva para <a href="mailto:contato@rudderpm.com.br">contato@rudderpm.com.br</a>.</p></div>';
+          document.querySelector('#trial-box b').textContent = d.email;
+          return;
+        }
+        btn.disabled = false; btn.innerHTML = rotulo;
+        if (r.status === 400 && r.corpo && r.corpo.campo) {
+          var f = marcar(r.corpo.campo, true);
+          if (f) { var i = f.querySelector('input,select'); if (i) i.focus(); return; }
+        }
+        avisar(r.status === 429
+          ? 'Recebemos muitos pedidos agora há pouco. Tente de novo mais tarde ou escreva para contato@rudderpm.com.br.'
+          : 'Não foi possível enviar agora. Tente de novo ou escreva para contato@rudderpm.com.br.');
+      })
+      .catch(function () {
+        btn.disabled = false; btn.innerHTML = rotulo;
+        avisar('Sem conexão com o servidor. Tente de novo ou escreva para contato@rudderpm.com.br.');
+      });
+  });
+})();
+</script>
 </body>
 </html>
