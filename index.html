@@ -346,8 +346,8 @@ footer a:hover{color:#fff;}
       <form id="trial-form" novalidate>
         <div class="fg">
           <div class="f full" data-c="empresa_nome"><label for="t-empresa">Empresa</label><input id="t-empresa" name="empresa_nome" type="text" maxlength="120" autocomplete="organization" required><span class="msg">Informe o nome da empresa.</span></div>
-          <div class="f" data-c="cnpj"><label for="t-cnpj">CNPJ</label><input id="t-cnpj" name="cnpj" type="text" maxlength="18" placeholder="00.000.000/0000-00" autocomplete="off" required><span class="msg">CNPJ inválido.</span></div>
-          <div class="f" data-c="telefone"><label for="t-fone">Telefone / WhatsApp</label><input id="t-fone" name="telefone" type="tel" maxlength="20" placeholder="(11) 90000-0000" autocomplete="tel" required><span class="msg">Informe DDD e número.</span></div>
+          <div class="f" data-c="cnpj"><label for="t-cnpj">CNPJ</label><input id="t-cnpj" name="cnpj" type="text" maxlength="18" placeholder="00.000.000/0000-00" autocomplete="off" autocapitalize="characters" spellcheck="false" required><span class="msg">CNPJ inválido.</span></div>
+          <div class="f" data-c="telefone"><label for="t-fone">Telefone / WhatsApp</label><input id="t-fone" name="telefone" type="tel" inputmode="tel" maxlength="19" placeholder="(11) 90000-0000" autocomplete="tel" required><span class="msg">Informe DDD e número.</span></div>
           <div class="f" data-c="responsavel_nome"><label for="t-nome">Seu nome</label><input id="t-nome" name="responsavel_nome" type="text" maxlength="120" autocomplete="name" required><span class="msg">Informe o seu nome.</span></div>
           <div class="f" data-c="cargo"><label for="t-cargo">Cargo <span>(opcional)</span></label><input id="t-cargo" name="cargo" type="text" maxlength="80" autocomplete="organization-title"><span class="msg">Texto longo demais.</span></div>
           <div class="f full" data-c="email"><label for="t-email">E-mail corporativo</label><input id="t-email" name="email" type="email" maxlength="200" autocomplete="email" required><span class="msg">Informe um e-mail válido.</span></div>
@@ -398,19 +398,39 @@ footer a:hover{color:#fff;}
     }
     return dv(12) === c.charCodeAt(12) - 48 && dv(13) === c.charCodeAt(13) - 48;
   }
+  /* Máscara 00.000.000/0000-00, montada enquanto a pessoa digita (corta o que passa de 14) */
   function fmtCnpj(v) {
-    var c = cnpjLimpo(v);
-    return c.length === 14 ? c.slice(0, 2) + '.' + c.slice(2, 5) + '.' + c.slice(5, 8) + '/' + c.slice(8, 12) + '-' + c.slice(12) : v;
+    var c = cnpjLimpo(v).slice(0, 14), o = c.slice(0, 2);
+    if (c.length > 2) o += '.' + c.slice(2, 5);
+    if (c.length > 5) o += '.' + c.slice(5, 8);
+    if (c.length > 8) o += '/' + c.slice(8, 12);
+    if (c.length > 12) o += '-' + c.slice(12);
+    return o;
   }
   function foneLimpo(v) {
     var d = String(v || '').replace(/[^0-9]/g, '');
     return d.length > 11 && d.slice(0, 2) === '55' ? d.slice(2) : d;
   }
+  /* Máscara (00) 0000-0000 ou (00) 00000-0000, montada enquanto a pessoa digita */
   function fmtFone(v) {
+    var d = foneLimpo(v).slice(0, 11);
+    if (!d) return '';
+    var o = '(' + d.slice(0, 2);
+    if (d.length > 2) o += ') ';
+    var n = d.slice(2), corte = d.length > 10 ? 5 : 4;
+    o += n.slice(0, corte);
+    if (n.length > corte) o += '-' + n.slice(corte);
+    return o;
+  }
+  /* Celular (11 dígitos, começa com 9) ou fixo (10 dígitos); DDD de 11 a 99 */
+  function foneValido(v) {
     var d = foneLimpo(v);
-    if (d.length === 11) return '(' + d.slice(0, 2) + ') ' + d.slice(2, 7) + '-' + d.slice(7);
-    if (d.length === 10) return '(' + d.slice(0, 2) + ') ' + d.slice(2, 6) + '-' + d.slice(6);
-    return v;
+    return /^[1-9][0-9](9[0-9]{8}|[2-8][0-9]{7})$/.test(d);
+  }
+  function emailValido(v) {
+    var e = String(v || '').trim().toLowerCase();
+    if (e.length > 200 || e.indexOf('..') >= 0) return false;
+    return /^[a-z0-9_%+-]+(\.[a-z0-9_%+-]+)*@([a-z0-9]([a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}$/.test(e);
   }
   function marcar(campo, sim) {
     var f = form.querySelector('.f[data-c="' + campo + '"]');
@@ -420,8 +440,28 @@ footer a:hover{color:#fff;}
   function avisar(msg) { erro.textContent = msg || ''; erro.style.display = msg ? 'block' : 'none'; }
 
   var el = function (id) { return document.getElementById(id); };
-  el('t-cnpj').addEventListener('blur', function () { this.value = fmtCnpj(this.value); });
-  el('t-fone').addEventListener('blur', function () { this.value = fmtFone(this.value); });
+  /* Aplica a máscara a cada tecla. Corrigindo no meio do campo, mantém o cursor no lugar
+     e deixa a máscara para a saída do campo. Apagando, não repõe o separador apagado. */
+  function mascarar(inp, fmt) {
+    inp.addEventListener('input', function (ev) {
+      var noFim = inp.selectionStart == null || inp.selectionStart === inp.value.length;
+      var apagando = ev && ev.inputType && ev.inputType.indexOf('delete') === 0;
+      if (noFim && !apagando) inp.value = fmt(inp.value);
+    });
+    inp.addEventListener('blur', function () { inp.value = fmt(inp.value); });
+  }
+  mascarar(el('t-cnpj'), fmtCnpj);
+  mascarar(el('t-fone'), fmtFone);
+  /* Confere o campo ao sair dele, sem esperar o envio. Campo vazio só é cobrado no envio. */
+  function conferirAoSair(id, campo, valido) {
+    el(id).addEventListener('blur', function () {
+      var v = this.value.trim();
+      marcar(campo, v !== '' && !valido(v));
+    });
+  }
+  conferirAoSair('t-cnpj', 'cnpj', cnpjValido);
+  conferirAoSair('t-fone', 'telefone', foneValido);
+  conferirAoSair('t-email', 'email', emailValido);
   form.addEventListener('input', function (ev) {
     var f = ev.target.closest ? ev.target.closest('.f') : null;
     if (f) f.classList.remove('erro');
@@ -448,9 +488,9 @@ footer a:hover{color:#fff;}
     var ruins = [];
     if (d.empresa_nome.length < 2) ruins.push('empresa_nome');
     if (!cnpjValido(d.cnpj)) ruins.push('cnpj');
-    if (!/^[0-9]{10,13}$/.test(d.telefone)) ruins.push('telefone');
+    if (!foneValido(d.telefone)) ruins.push('telefone');
     if (d.responsavel_nome.length < 2) ruins.push('responsavel_nome');
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) ruins.push('email');
+    if (!emailValido(d.email)) ruins.push('email');
     if (!d.aceite) ruins.push('aceite');
     ['empresa_nome', 'cnpj', 'telefone', 'responsavel_nome', 'email', 'aceite'].forEach(function (c) { marcar(c, ruins.indexOf(c) >= 0); });
     if (ruins.length) {
