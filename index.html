@@ -3,387 +3,310 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PM Suite — Um ponto final na fricção em gestão de projetos</title>
+<title>Rudder PM — Gestão de portfólio de projetos e produtos</title>
+<meta name="description" content="Rudder PM: portfólio de projetos e produtos em um só lugar. Avanço de entrega, execução e tempo lado a lado, atualização direto com quem executa, custos, demandas e status report.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2215%22%20fill%3D%22%2313324F%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%2214%22%20width%3D%2228%22%20height%3D%229%22%20rx%3D%224.5%22%20fill%3D%22%234A9FE0%22%2F%3E%3Crect%20x%3D%2218%22%20y%3D%2227.5%22%20width%3D%2232%22%20height%3D%229%22%20rx%3D%224.5%22%20fill%3D%22%23F2A33A%22%2F%3E%3Crect%20x%3D%2228%22%20y%3D%2241%22%20width%3D%2220%22%20height%3D%229%22%20rx%3D%224.5%22%20fill%3D%22%233DBB6B%22%2F%3E%3Crect%20x%3D%2249.5%22%20y%3D%2241.5%22%20width%3D%227%22%20height%3D%227%22%20rx%3D%221.2%22%20transform%3D%22rotate(45%2053%2045)%22%20fill%3D%22%23fff%22%2F%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
 <style>
+:root{
+  --navy:#13324F;--navy-d:#0C2238;--blue:#185FA5;--blue-l:#E6F1FB;--sky:#4A9FE0;
+  --amber:#F2A33A;--amber-d:#BA7517;--green:#3DBB6B;--green-d:#3B6D11;--red:#A32D2D;
+  --text:#1a1a18;--text2:#55554f;--text3:#8a8a84;
+  --bg:#fff;--bg2:#f7f7f5;--bg3:#f0efe9;--border:rgba(0,0,0,.1);
+}
 *{box-sizing:border-box;margin:0;padding:0;}
-body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:#111827;background:#fff;}
-.btn-primary{background:#2563EB;color:#fff;border:none;padding:12px 28px;border-radius:8px;font-size:14px;font-weight:500;cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none;}
-.btn-primary:hover{background:#1D4ED8;}
-.btn-secondary{background:transparent;color:#2563EB;border:1.5px solid #2563EB;padding:11px 24px;border-radius:8px;font-size:14px;font-weight:500;cursor:pointer;text-decoration:none;}
-.btn-secondary:hover{background:#EFF6FF;}
-.badge{background:#EFF6FF;color:#1D4ED8;font-size:11px;font-weight:500;padding:4px 14px;border-radius:20px;display:inline-block;}
-.container{max-width:960px;margin:0 auto;padding:0 24px;}
-.section{padding:72px 0;}
-.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
-.grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;}
-.card{background:#fff;border:0.5px solid #E5E7EB;border-radius:12px;padding:24px;}
-hr{border:none;border-top:0.5px solid #E5E7EB;}
+html{scroll-behavior:smooth;}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;color:var(--text);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased;}
+a{color:var(--blue);}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px;}
+.wm{font-family:'Poppins',sans-serif;font-weight:700;letter-spacing:.5px;line-height:1;}
+.wm span{color:var(--sky);margin-left:.28em;}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 22px;border-radius:8px;font-size:14.5px;font-weight:600;text-decoration:none;border:1.5px solid transparent;cursor:pointer;white-space:nowrap;}
+.btn-p{background:var(--amber);color:#2a1a00;}
+.btn-p:hover{background:#f7b256;}
+.btn-s{background:transparent;color:#fff;border-color:rgba(255,255,255,.45);}
+.btn-s:hover{background:rgba(255,255,255,.1);}
+.btn-b{background:var(--blue);color:#fff;}
+.btn-b:hover{background:#0C447C;}
 
-/* Nav */
-nav{background:#2563EB;padding:0 24px;height:56px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;}
-.nav-logo{color:#fff;font-weight:600;font-size:16px;}
-.nav-links{display:flex;gap:24px;align-items:center;}
-.nav-links a{color:#BFDBFE;font-size:13px;text-decoration:none;}
-.nav-links a:hover{color:#fff;}
+/* Topo */
+header{background:var(--navy);position:sticky;top:0;z-index:50;}
+.top{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px;}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;}
+.brand .wm{font-size:20px;}
+.menu{display:flex;align-items:center;gap:22px;}
+.menu a.lk{color:#c9d8e6;font-size:13.5px;text-decoration:none;}
+.menu a.lk:hover{color:#fff;}
+.menu .btn{padding:8px 16px;font-size:13.5px;}
 
 /* Hero */
-.hero{background:linear-gradient(160deg,#EFF6FF 0%,#fff 70%);padding:80px 24px;text-align:center;}
-.hero h1{font-size:40px;font-weight:700;line-height:1.2;margin-bottom:20px;max-width:600px;margin-left:auto;margin-right:auto;}
-.hero p{font-size:16px;color:#4B5563;max-width:480px;margin:0 auto 32px;line-height:1.7;}
-.hero-cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
-.hero-note{font-size:12px;color:#9CA3AF;margin-top:14px;}
+.hero{background:linear-gradient(180deg,var(--navy) 0%,var(--navy-d) 100%);color:#fff;padding:64px 0 72px;}
+.hero-g{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--amber);margin-bottom:14px;}
+.hero h1{font-size:40px;line-height:1.15;font-weight:700;letter-spacing:-.01em;margin-bottom:18px;}
+.hero p.lead{font-size:16.5px;color:#c9d8e6;max-width:520px;margin-bottom:28px;}
+.cta{display:flex;gap:12px;flex-wrap:wrap;}
+.note{font-size:12.5px;color:#93a9bd;margin-top:14px;}
 
-/* Social proof bar */
-.social-bar{background:#F9FAFB;border-top:0.5px solid #E5E7EB;border-bottom:0.5px solid #E5E7EB;padding:14px 24px;text-align:center;}
-.social-bar p{font-size:12px;color:#9CA3AF;margin-bottom:8px;}
-.social-tags{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;}
-.social-tag{font-size:12px;font-weight:500;color:#6B7280;background:#F3F4F6;padding:4px 14px;border-radius:20px;}
+/* Painel ilustrativo */
+.panel{background:#fff;color:var(--text);border-radius:14px;padding:18px;box-shadow:0 18px 50px rgba(0,0,0,.35);}
+.panel-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:8px;}
+.panel-h b{font-size:14px;}
+.flag{font-size:11px;font-weight:600;padding:3px 10px;border-radius:12px;background:#FAEEDA;color:var(--amber-d);white-space:nowrap;}
+.kpi{border:1px solid var(--border);border-radius:10px;padding:12px 14px;margin-bottom:10px;}
+.kpi-t{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;color:var(--text2);margin-bottom:8px;}
+.kpi-t strong{font-size:20px;color:var(--text);}
+.bar{position:relative;height:9px;border-radius:5px;background:var(--bg3);}
+.bar i{position:absolute;left:0;top:0;bottom:0;border-radius:5px;}
+.bar .mk{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--text);}
+.bar .hj{position:absolute;top:-4px;bottom:-4px;width:0;border-left:2px dashed var(--text3);}
+.kpi-f{display:flex;gap:8px;margin-top:9px;font-size:11px;}
+.chip{padding:2px 8px;border-radius:6px;background:var(--bg2);color:var(--text2);}
+.chip.neg{background:#FCEBEB;color:var(--red);}
+.chip.pos{background:#EAF3DE;color:var(--green-d);}
+.cap{font-size:11px;color:var(--text3);margin-top:6px;text-align:center;}
 
-/* Features */
-.features-header{text-align:center;margin-bottom:48px;}
-.features-header h2{font-size:28px;font-weight:700;margin-bottom:12px;}
-.features-header p{font-size:15px;color:#4B5563;max-width:480px;margin:0 auto;}
-.feature-icon{width:44px;height:44px;background:#EFF6FF;border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:14px;}
-.feature-icon i{font-size:22px;color:#2563EB;}
-.card h3{font-size:14px;font-weight:600;margin-bottom:8px;}
-.card p{font-size:13px;color:#4B5563;line-height:1.6;}
+/* Seções */
+section{padding:72px 0;}
+.alt{background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+.sh{max-width:680px;margin:0 auto 44px;text-align:center;}
+.sh h2{font-size:28px;line-height:1.25;font-weight:700;margin-bottom:12px;letter-spacing:-.005em;}
+.sh p{font-size:15.5px;color:var(--text2);}
+.grp{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text3);margin:34px 0 14px;display:flex;align-items:center;gap:10px;}
+.grp:first-of-type{margin-top:0;}
+.grp::before{content:"";width:22px;height:4px;border-radius:2px;background:var(--c,var(--sky));}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.g2{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;}
+.card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:22px;}
+.ic{width:42px;height:42px;border-radius:10px;background:var(--blue-l);color:var(--blue);display:flex;align-items:center;justify-content:center;font-size:21px;margin-bottom:14px;}
+.card h3{font-size:15px;font-weight:600;margin-bottom:6px;}
+.card p{font-size:13.5px;color:var(--text2);}
 
-/* Destaque */
-.highlight{background:#EFF6FF;border-left:3px solid #2563EB;border-radius:0 8px 8px 0;padding:16px 20px;margin-top:16px;}
-.highlight p{font-size:13px;color:#1D4ED8;line-height:1.6;}
-
-/* Como funciona */
-.how-bg{background:#F9FAFB;}
-.step{display:flex;gap:20px;align-items:flex-start;padding:20px 0;border-bottom:0.5px solid #E5E7EB;}
+/* Passos */
+.steps{max-width:700px;margin:0 auto;}
+.step{display:flex;gap:18px;padding:20px 0;border-bottom:1px solid var(--border);}
 .step:last-child{border-bottom:none;}
-.step-num{width:36px;height:36px;border-radius:50%;background:#2563EB;color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;flex-shrink:0;}
-.step-content h3{font-size:14px;font-weight:600;margin-bottom:6px;}
-.step-content p{font-size:13px;color:#4B5563;line-height:1.6;}
+.num{width:36px;height:36px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex-shrink:0;}
+.step h3{font-size:15px;font-weight:600;margin-bottom:4px;}
+.step p{font-size:13.5px;color:var(--text2);}
 
-/* Comparativo */
-.comp-table{width:100%;border-collapse:collapse;font-size:13px;}
-.comp-table th{background:#F9FAFB;padding:10px 14px;text-align:left;font-weight:600;border-bottom:0.5px solid #E5E7EB;color:#374151;}
-.comp-table td{padding:10px 14px;border-bottom:0.5px solid #F3F4F6;color:#374151;}
-.comp-table tr:last-child td{border-bottom:none;}
-.check-yes{color:#16A34A;font-size:16px;}
-.check-no{color:#D1D5DB;font-size:16px;}
-.check-partial{color:#F59E0B;font-size:16px;}
+/* Perfis */
+.role{display:flex;gap:14px;align-items:flex-start;}
+.role .ic{margin:0;flex-shrink:0;}
+.role h3{font-size:15px;font-weight:600;margin-bottom:4px;}
+.role p{font-size:13.5px;color:var(--text2);}
 
-/* Planos */
-.plan-card{background:#fff;border:0.5px solid #E5E7EB;border-radius:12px;padding:28px;position:relative;}
-.plan-card.featured{border:2px solid #2563EB;}
-.plan-badge{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:#2563EB;color:#fff;font-size:11px;padding:4px 16px;border-radius:20px;white-space:nowrap;}
-.plan-name{font-size:12px;color:#6B7280;margin-bottom:6px;}
-.plan-price{font-size:32px;font-weight:700;margin-bottom:4px;}
-.plan-price span{font-size:14px;font-weight:400;color:#6B7280;}
-.plan-sub{font-size:12px;color:#6B7280;margin-bottom:20px;}
-.plan-features{border-top:0.5px solid #E5E7EB;padding-top:16px;display:flex;flex-direction:column;gap:10px;margin-bottom:20px;}
-.plan-feat{display:flex;align-items:center;gap:8px;font-size:13px;}
-.plan-feat.off{color:#9CA3AF;}
-
-/* Depoimentos */
-.testimonial{background:#fff;border:0.5px solid #E5E7EB;border-radius:12px;padding:24px;}
-.testimonial p{font-size:13px;line-height:1.7;color:#4B5563;margin-bottom:16px;}
-.testimonial-author{display:flex;align-items:center;gap:10px;}
-.avatar{width:36px;height:36px;border-radius:50%;background:#EFF6FF;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:#1D4ED8;}
+/* Segurança */
+.sec{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+.sec div{text-align:center;padding:8px;}
+.sec i{font-size:28px;color:var(--blue);}
+.sec h3{font-size:14.5px;font-weight:600;margin:8px 0 4px;}
+.sec p{font-size:13px;color:var(--text2);}
 
 /* FAQ */
-.faq-item{border-bottom:0.5px solid #E5E7EB;padding:18px 0;}
-.faq-item h3{font-size:14px;font-weight:600;margin-bottom:8px;}
-.faq-item p{font-size:13px;color:#4B5563;line-height:1.6;}
+.faq{max-width:700px;margin:0 auto;}
+.faq details{border-bottom:1px solid var(--border);padding:16px 0;}
+.faq summary{font-size:15px;font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px;}
+.faq summary::-webkit-details-marker{display:none;}
+.faq summary::after{content:"+";color:var(--text3);font-weight:400;font-size:20px;line-height:1;}
+.faq details[open] summary::after{content:"–";}
+.faq p{font-size:14px;color:var(--text2);margin-top:8px;}
 
-/* CTA Final */
-.cta-final{background:#2563EB;padding:72px 24px;text-align:center;}
-.cta-final h2{font-size:28px;font-weight:700;color:#fff;margin-bottom:12px;}
-.cta-final p{font-size:15px;color:#BFDBFE;margin-bottom:28px;}
+/* CTA final e rodapé */
+.final{background:var(--navy);color:#fff;text-align:center;padding:68px 20px;}
+.final h2{font-size:28px;font-weight:700;margin-bottom:10px;}
+.final p{color:#c9d8e6;font-size:15.5px;margin-bottom:26px;}
+.final .cta{justify-content:center;}
+footer{background:var(--navy-d);color:#93a9bd;padding:26px 0;font-size:12.5px;}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;}
+footer a{color:#c9d8e6;text-decoration:none;margin-left:16px;}
+footer a:first-child{margin-left:0;}
+footer a:hover{color:#fff;}
 
-/* Footer */
-footer{padding:24px;text-align:center;background:#F9FAFB;border-top:0.5px solid #E5E7EB;}
-footer p{font-size:12px;color:#9CA3AF;}
-
-@media(max-width:640px){
-  .grid-2,.grid-3{grid-template-columns:1fr;}
-  .hero h1{font-size:28px;}
-  .nav-links a{display:none;}
+@media(max-width:860px){
+  .hero-g{grid-template-columns:1fr;}
+  .g3,.sec{grid-template-columns:1fr 1fr;}
+  .menu a.lk{display:none;}
+}
+@media(max-width:560px){
+  .g3,.g2,.sec{grid-template-columns:1fr;}
+  .hero{padding:44px 0 52px;}
+  .hero h1{font-size:30px;}
+  .sh h2,.final h2{font-size:23px;}
+  section{padding:52px 0;}
+  .wrap{padding:0 16px;}
 }
 </style>
 </head>
 <body>
 
-<!-- Nav -->
-<nav>
-  <span class="nav-logo">PM Suite</span>
-  <div class="nav-links">
-    <a href="#funcionalidades">Funcionalidades</a>
-    <a href="#como-funciona">Como funciona</a>
-    <a href="#planos">Planos</a>
-    <a href="#planos" class="btn-primary" style="padding:8px 18px;font-size:13px;">Experimente grátis</a>
+<header>
+  <div class="wrap top">
+    <a class="brand" href="#" aria-label="Rudder PM">
+      <svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#0C2238"/><rect x="10" y="14" width="28" height="9" rx="4.5" fill="#4A9FE0"/><rect x="18" y="27.5" width="32" height="9" rx="4.5" fill="#F2A33A"/><rect x="28" y="41" width="20" height="9" rx="4.5" fill="#3DBB6B"/><rect x="49.5" y="41.5" width="7" height="7" rx="1.2" transform="rotate(45 53 45)" fill="#fff"/></svg>
+      <span class="wm">Rudder<span>PM</span></span>
+    </a>
+    <nav class="menu">
+      <a class="lk" href="#funcionalidades">Funcionalidades</a>
+      <a class="lk" href="#como-funciona">Como funciona</a>
+      <a class="lk" href="#para-quem">Para quem é</a>
+      <a class="lk" href="#seguranca">Segurança</a>
+      <a class="btn btn-s" href="https://rudderpm.com.br/"><i class="ti ti-login-2"></i>Entrar</a>
+    </nav>
   </div>
-</nav>
+</header>
 
-<!-- Hero -->
 <div class="hero">
-  <p style="font-size:13px;font-weight:500;color:#6B7280;margin-bottom:12px;letter-spacing:.05em;text-transform:uppercase;">Plataforma de gestão de projetos</p>
-  <h1 style="font-size:48px;">PM Suite</h1>
-  <h2 style="font-size:24px;font-weight:400;color:#374151;margin-bottom:16px;">Um ponto final na fricção em gestão de projetos</h2>
-  <p>Do cronograma ao controle financeiro, uma ferramenta pensada para empresas que precisam gerir seus projetos com agilidade, controle real e sem reuniões desnecessárias.</p>
-  <div class="hero-cta">
-    <a href="#planos" class="btn-primary"><i class="ti ti-rocket"></i>Começar agora — 14 dias grátis</a>
-    <a href="#como-funciona" class="btn-secondary">Ver como funciona</a>
-  </div>
-  <p class="hero-note">Sem cartão de crédito. Sem instalação. Cancele quando quiser.</p>
-</div>
-
-<!-- Social proof -->
-<div class="social-bar">
-  <p>Utilizado por equipes de PMO em empresas de diversos segmentos</p>
-  <div class="social-tags">
-    <span class="social-tag">Saúde</span>
-    <span class="social-tag">Benefícios</span>
-    <span class="social-tag">Consultorias de Projetos</span>
-    <span class="social-tag">Serviços Corporativos</span>
-    <span class="social-tag">Setor Público</span>
-    <span class="social-tag">Indústria</span>
-    <span class="social-tag">Varejo</span>
-  </div>
-</div>
-
-<!-- Funcionalidades -->
-<div class="section" id="funcionalidades">
-  <div class="container">
-    <div class="features-header">
-      <h2>Conheça as funcionalidades que vão tornar a rotina de gestão de projetos mais ágil e eficiente</h2>
+  <div class="wrap hero-g">
+    <div>
+      <p class="eyebrow">Gestão de portfólio de projetos e produtos</p>
+      <h1>O rumo de cada projeto e de cada produto, sem correr atrás de status</h1>
+      <p class="lead">Quem executa atualiza direto no Rudder PM. O PMO e o PO acompanham entrega, execução, tempo e custos em uma tela, com alertas e status report prontos para a reunião.</p>
+      <div class="cta">
+        <a class="btn btn-p" href="mailto:contato@rudderpm.com.br?subject=Demonstra%C3%A7%C3%A3o%20do%20Rudder%20PM"><i class="ti ti-calendar-event"></i>Solicitar demonstração</a>
+        <a class="btn btn-s" href="#como-funciona">Ver como funciona</a>
+      </div>
+      <p class="note">Teste por 30 dias com a sua equipe. 100% web, em português.</p>
     </div>
-    <div class="grid-3">
-      <div class="card">
-        <div class="feature-icon"><i class="ti ti-link"></i></div>
-        <h3>Link de atualização</h3>
-        <p>Envie um link ao responsável pela tarefa. Ele atualiza o progresso sem precisar criar conta ou fazer login no sistema.</p>
-        <div class="highlight"><p><strong>Exclusivo:</strong> nenhum concorrente direto oferece isso de forma tão simples.</p></div>
-      </div>
-      <div class="card">
-        <div class="feature-icon"><i class="ti ti-chart-line"></i></div>
-        <h3>% Projetado automático</h3>
-        <p>O sistema calcula o progresso esperado com base nas datas de início e fim. Sem entrada manual, sem subjetividade.</p>
-      </div>
-      <div class="card">
-        <div class="feature-icon"><i class="ti ti-receipt"></i></div>
-        <h3>Controle de budget</h3>
-        <p>Lançamentos financeiros com agendamento, confirmação de pagamento e alertas automáticos de vencimento.</p>
-      </div>
-      <div class="card">
-        <div class="feature-icon"><i class="ti ti-history"></i></div>
-        <h3>Auditoria completa</h3>
-        <p>Toda ação registrada com data, hora e usuário responsável. Rastreabilidade total para prestação de contas e compliance.</p>
-      </div>
-      <div class="card">
-        <div class="feature-icon"><i class="ti ti-sparkles"></i></div>
-        <h3>Insights com IA</h3>
-        <p>Relatório executivo gerado por inteligência artificial: situação atual, riscos, recomendações e próximos passos críticos.</p>
-      </div>
-      <div class="card">
-        <div class="feature-icon"><i class="ti ti-file-import"></i></div>
-        <h3>Importação Excel</h3>
-        <p>Importe cronogramas existentes em planilha. Mapeamento automático de colunas e preview antes de confirmar.</p>
+    <div>
+      <div class="panel" aria-label="Exemplo do painel de andamento de um projeto">
+        <div class="panel-h"><b>Implantação do novo ERP</b><span class="flag">Atenção</span></div>
+        <div class="kpi">
+          <div class="kpi-t"><span>1 · Avanço de entrega</span><strong>48%</strong></div>
+          <div class="bar"><i style="width:48%;background:var(--green);"></i><span class="mk" style="left:56%;"></span><span class="hj" style="left:62%;"></span></div>
+          <div class="kpi-f"><span class="chip neg">−8 p.p. vs. projetado</span><span class="chip neg">−14 p.p. vs. tempo</span></div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-t"><span>2 · Avanço de execução</span><strong>61%</strong></div>
+          <div class="bar"><i style="width:61%;background:var(--sky);"></i><span class="mk" style="left:56%;"></span><span class="hj" style="left:62%;"></span></div>
+          <div class="kpi-f"><span class="chip pos">+5 p.p. vs. projetado</span><span class="chip">13% executado, não entregue</span></div>
+        </div>
+        <div class="kpi" style="margin-bottom:0;">
+          <div class="kpi-t"><span>3 · Tempo decorrido</span><strong>62%</strong></div>
+          <div class="bar"><i style="width:62%;background:var(--amber);"></i></div>
+          <div class="kpi-f"><span class="chip">68 dias restantes</span><span class="chip">3 replanejadas · +21 dias</span></div>
+        </div>
+        <p class="cap">Exemplo ilustrativo do painel de andamento.</p>
       </div>
     </div>
   </div>
 </div>
 
-<hr>
+<section id="funcionalidades">
+  <div class="wrap">
+    <div class="sh">
+      <h2>Tudo o que o portfólio precisa, em um só lugar</h2>
+      <p>Projetos com começo e fim, produtos em evolução contínua e a rotina de quem acompanha os dois.</p>
+    </div>
 
-<!-- Como funciona -->
-<div class="section how-bg" id="como-funciona">
-  <div class="container">
-    <div class="features-header">
+    <p class="grp" style="--c:var(--sky);">Projetos</p>
+    <div class="g3">
+      <div class="card"><div class="ic"><i class="ti ti-gauge"></i></div><h3>Entrega, execução e tempo</h3><p>Três avanços lado a lado, comparados com o projetado para hoje e com o calendário. A bandeira e os alertas mostram onde agir primeiro.</p></div>
+      <div class="card"><div class="ic"><i class="ti ti-timeline"></i></div><h3>Gantt com épicos e marcos</h3><p>Cronograma por épico, feature, fornecedor / área ou pessoa, com marcos, pré-requisitos e o impacto de cada replanejamento em dias.</p></div>
+      <div class="card"><div class="ic"><i class="ti ti-receipt-2"></i></div><h3>Custos e Business Case</h3><p>Orçado e pago mês a mês, com as entregas no mesmo gráfico. A receita realizada entra no Business Case para medir o retorno.</p></div>
+      <div class="card"><div class="ic"><i class="ti ti-alert-triangle"></i></div><h3>Riscos</h3><p>Riscos por projeto, com probabilidade, impacto e plano de resposta, refletidos nos alertas da visão geral.</p></div>
+      <div class="card"><div class="ic"><i class="ti ti-file-type-pdf"></i></div><h3>Status report em PDF</h3><p>O painel de andamento, os alertas e as entregas saem prontos para enviar ao sponsor, com um clique.</p></div>
+      <div class="card"><div class="ic"><i class="ti ti-device-tv"></i></div><h3>Gestão à vista</h3><p>O modo painel coloca a carteira em andamento na TV da sala, atualizada sozinha.</p></div>
+    </div>
+
+    <p class="grp" style="--c:var(--amber);">Produtos</p>
+    <div class="g3">
+      <div class="card"><div class="ic"><i class="ti ti-road"></i></div><h3>Roadmap de atividades</h3><p>As atividades do produto por versão, etapa e fornecedor / área, com a entrega em homologação acompanhada de perto.</p></div>
+      <div class="card"><div class="ic"><i class="ti ti-run"></i></div><h3>Sprints com capacidade</h3><p>Planeje a sprint pela capacidade de cada responsável e acompanhe o que foi comprometido, o que entrou depois e o que ficou.</p></div>
+      <div class="card"><div class="ic"><i class="ti ti-message-question"></i></div><h3>Demandas e priorização</h3><p>As áreas pedem melhorias e projetos novos, o PO conversa com quem pediu e prioriza pelo score definido pela empresa.</p></div>
+    </div>
+
+    <p class="grp" style="--c:var(--green);">Rotina de acompanhamento</p>
+    <div class="g3">
+      <div class="card"><div class="ic"><i class="ti ti-link"></i></div><h3>Link de atualização</h3><p>O responsável recebe por e-mail o link das atividades dele e informa o andamento sem precisar de usuário e senha. As rodadas podem ser agendadas.</p></div>
+      <div class="card"><div class="ic"><i class="ti ti-layout-kanban"></i></div><h3>Painel do responsável</h3><p>Quem executa vê tudo o que está em seu nome, em todos os projetos e produtos, em lista ou Kanban, e atualiza, replaneja ou sinaliza bloqueio.</p></div>
+      <div class="card"><div class="ic"><i class="ti ti-circle-check"></i></div><h3>Aprovação de entregas</h3><p>Atividade em 100% só conta como entregue depois de aprovada. A validação pode ser encaminhada por e-mail a quem recebe a entrega.</p></div>
+      <div class="card"><div class="ic"><i class="ti ti-mail-fast"></i></div><h3>Fila diária por e-mail</h3><p>O PMO e o PO recebem o que entrou na fila e depende deles: aprovações, replanejamentos, propostas e demandas.</p></div>
+      <div class="card"><div class="ic"><i class="ti ti-sparkles"></i></div><h3>Insights com IA</h3><p>Um resumo executivo do projeto: situação atual, riscos, recomendações e próximos passos.</p></div>
+      <div class="card"><div class="ic"><i class="ti ti-file-spreadsheet"></i></div><h3>Excel na entrada e na saída</h3><p>Importe o cronograma que já existe em planilha e atualize várias atividades de uma vez pelo Excel.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="como-funciona">
+  <div class="wrap">
+    <div class="sh">
       <h2>Como funciona na prática</h2>
-      <p>Do cadastro ao relatório executivo em minutos — sem curva de aprendizado longa.</p>
+      <p>Do cadastro ao status report, sem reunião só para coletar status.</p>
     </div>
-    <div style="max-width:600px;margin:0 auto;">
-      <div class="step">
-        <div class="step-num">1</div>
-        <div class="step-content">
-          <h3>PMO cria o projeto e importa o cronograma</h3>
-          <p>Cadastra o projeto com budget, prazos e equipe responsável. Importa as atividades direto de uma planilha Excel ou cria manualmente.</p>
-        </div>
-      </div>
-      <div class="step">
-        <div class="step-num">2</div>
-        <div class="step-content">
-          <h3>Gera link e envia ao responsável</h3>
-          <p>Seleciona as atividades que precisam de atualização, gera um link único com validade de 24h e envia por WhatsApp, Teams, e-mail ou qualquer canal.</p>
-        </div>
-      </div>
-      <div class="step">
-        <div class="step-num">3</div>
-        <div class="step-content">
-          <h3>Responsável atualiza sem login</h3>
-          <p>Abre o link no browser, vê as atividades com todas as informações relevantes, informa o % realizado e adiciona comentários. Sem cadastro, sem senha.</p>
-        </div>
-      </div>
-      <div class="step">
-        <div class="step-num">4</div>
-        <div class="step-content">
-          <h3>PMO monitora e reporta</h3>
-          <p>Portfólio atualizado em tempo real, alertas automáticos de risco e atraso, e insights com IA prontos para reuniões executivas.</p>
-        </div>
-      </div>
+    <div class="steps">
+      <div class="step"><div class="num">1</div><div><h3>Cadastre o projeto ou o produto</h3><p>Informe prazo, budget e equipe. Importe o cronograma do Excel ou crie as atividades direto na tela.</p></div></div>
+      <div class="step"><div class="num">2</div><div><h3>Defina quem executa</h3><p>Cada atividade tem um responsável, da sua empresa ou de um fornecedor. O cadastro é da empresa e serve a todos os projetos e produtos.</p></div></div>
+      <div class="step"><div class="num">3</div><div><h3>O responsável atualiza</h3><p>Pelo link da rodada ou pelo painel dele, informa o percentual realizado, a etapa, comentários e, se precisar, propõe um novo prazo.</p></div></div>
+      <div class="step"><div class="num">4</div><div><h3>Você aprova e acompanha</h3><p>Aprove as entregas e os replanejamentos. O portfólio, os alertas e o custo se atualizam na hora.</p></div></div>
+      <div class="step"><div class="num">5</div><div><h3>Leve para a reunião</h3><p>Gere o status report em PDF, abra o Gantt por fornecedor / área ou coloque o modo painel na TV.</p></div></div>
     </div>
+  </div>
+</section>
+
+<section id="para-quem">
+  <div class="wrap">
+    <div class="sh">
+      <h2>Para quem é</h2>
+      <p>Cada pessoa entra e vê o que precisa para fazer a parte dela.</p>
+    </div>
+    <div class="g2">
+      <div class="card role"><div class="ic"><i class="ti ti-compass"></i></div><div><h3>PMO</h3><p>Conduz o projeto: cronograma, responsáveis, rodadas de atualização, aprovações, riscos, custos e status report.</p></div></div>
+      <div class="card role"><div class="ic"><i class="ti ti-box"></i></div><div><h3>PO</h3><p>Cuida do produto: roadmap, sprints, demandas e a conversa com quem pediu, além da receita mensal.</p></div></div>
+      <div class="card role"><div class="ic"><i class="ti ti-briefcase"></i></div><div><h3>Gestores e diretoria</h3><p>Acompanham o portfólio, o andamento de cada projeto e o retorno no Business Case, sem depender de apresentação montada à mão.</p></div></div>
+      <div class="card role"><div class="ic"><i class="ti ti-user-check"></i></div><div><h3>Responsáveis e fornecedores</h3><p>Veem só as atividades em seu nome e atualizam em poucos cliques, pelo link ou pelo painel.</p></div></div>
+      <div class="card role"><div class="ic"><i class="ti ti-bulb"></i></div><div><h3>Áreas solicitantes</h3><p>Abrem demandas de melhoria ou de projeto novo e acompanham a resposta em Minhas Solicitações.</p></div></div>
+      <div class="card role"><div class="ic"><i class="ti ti-settings"></i></div><div><h3>Admin da empresa</h3><p>Cadastra usuários, define quem avalia iniciativas e acompanha a auditoria e o uso do plano.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="seguranca">
+  <div class="wrap">
+    <div class="sh">
+      <h2>Segurança e conformidade</h2>
+      <p>Os dados do seu portfólio ficam restritos à sua empresa e a quem você autorizar.</p>
+    </div>
+    <div class="sec">
+      <div><i class="ti ti-building-fortress"></i><h3>Dados isolados por empresa</h3><p>Cada empresa só acessa os próprios dados, e cada usuário, os projetos e produtos em que foi vinculado.</p></div>
+      <div><i class="ti ti-device-mobile-check"></i><h3>Verificação em duas etapas</h3><p>Código do app autenticador para o Admin e, se a empresa quiser, para todos os usuários.</p></div>
+      <div><i class="ti ti-history"></i><h3>Auditoria</h3><p>As ações ficam registradas com data, hora e usuário, para prestação de contas.</p></div>
+      <div><i class="ti ti-file-certificate"></i><h3>LGPD</h3><p>Consulte os <a href="https://rudderpm.com.br/termos.html">Termos de Uso</a>, a <a href="https://rudderpm.com.br/privacidade.html">Política de Privacidade</a> e o <a href="https://rudderpm.com.br/dpa.html">Acordo de Tratamento de Dados</a>.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sh"><h2>Perguntas frequentes</h2></div>
+    <div class="faq">
+      <details><summary>Preciso instalar alguma coisa?</summary><p>Não. O Rudder PM funciona no navegador, no computador ou no celular.</p></details>
+      <details><summary>O responsável pela atividade precisa de usuário e senha?</summary><p>Não. Ele atualiza pelo link recebido por e-mail. Para ver todas as atividades dele em um só lugar, entra no painel do responsável com um código enviado por e-mail e o app autenticador, também sem senha.</p></details>
+      <details><summary>Consigo aproveitar o cronograma que já tenho no Excel?</summary><p>Sim. Você importa a planilha e confere o resultado antes de confirmar. Depois, também pode atualizar várias atividades de uma vez pelo Excel.</p></details>
+      <details><summary>Serve para produtos, e não só para projetos?</summary><p>Sim. Produtos têm roadmap de atividades, sprints, demandas e receita, e aparecem no mesmo portfólio dos projetos.</p></details>
+      <details><summary>Como começo a usar?</summary><p>Peça uma demonstração. Criamos o ambiente da sua empresa com 30 dias de teste e acompanhamos a configuração inicial.</p></details>
+      <details><summary>Fornecedores externos podem participar?</summary><p>Sim. Eles entram como responsáveis pelas atividades, veem só o que está em seu nome e não ocupam uma licença de usuário.</p></details>
+    </div>
+  </div>
+</section>
+
+<div class="final">
+  <h2>Veja o Rudder PM com os seus projetos</h2>
+  <p>Demonstração guiada e 30 dias de teste com a sua equipe.</p>
+  <div class="cta">
+    <a class="btn btn-p" href="mailto:contato@rudderpm.com.br?subject=Demonstra%C3%A7%C3%A3o%20do%20Rudder%20PM"><i class="ti ti-calendar-event"></i>Solicitar demonstração</a>
+    <a class="btn btn-s" href="https://rudderpm.com.br/"><i class="ti ti-login-2"></i>Já sou cliente: entrar</a>
   </div>
 </div>
 
-<hr>
-
-<!-- Comparativo -->
-<div class="section">
-  <div class="container">
-    <div class="features-header">
-      <h2>Por que não o MS Project ou ClickUp?</h2>
-      <p>O PM Suite foi desenhado para o contexto do PMO corporativo brasileiro — não para times ágeis de tech.</p>
-    </div>
-    <div style="overflow-x:auto;">
-      <table class="comp-table">
-        <thead>
-          <tr>
-            <th>Funcionalidade</th>
-            <th>PM Suite</th>
-            <th>MS Project</th>
-            <th>ClickUp</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td>Link de atualização sem login</td><td><i class="ti ti-check check-yes"></i></td><td><i class="ti ti-x check-no"></i></td><td><i class="ti ti-x check-no"></i></td></tr>
-          <tr><td>% Projetado automático por datas</td><td><i class="ti ti-check check-yes"></i></td><td><i class="ti ti-x check-no"></i></td><td><i class="ti ti-x check-no"></i></td></tr>
-          <tr><td>Auditoria completa de ações</td><td><i class="ti ti-check check-yes"></i></td><td><i class="ti ti-check check-yes"></i></td><td><i class="ti ti-minus check-partial"></i> Plano Business+</td></tr>
-          <tr><td>Controle de budget com lançamentos</td><td><i class="ti ti-check check-yes"></i></td><td><i class="ti ti-check check-yes"></i></td><td><i class="ti ti-minus check-partial"></i> Limitado</td></tr>
-          <tr><td>Insights executivos com IA</td><td><i class="ti ti-check check-yes"></i></td><td><i class="ti ti-minus check-partial"></i> Copilot pago</td><td><i class="ti ti-minus check-partial"></i> Plano Business+</td></tr>
-          <tr><td>100% em português</td><td><i class="ti ti-check check-yes"></i></td><td><i class="ti ti-check check-yes"></i></td><td><i class="ti ti-minus check-partial"></i> Parcial</td></tr>
-          <tr><td>Preço acessível para PMEs</td><td><i class="ti ti-check check-yes"></i></td><td><i class="ti ti-x check-no"></i></td><td><i class="ti ti-minus check-partial"></i> Varia</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-</div>
-
-<hr>
-
-<!-- Planos -->
-<div class="section" id="planos" style="background:#F9FAFB;">
-  <div class="container">
-    <div class="features-header">
-      <h2>Planos simples e transparentes</h2>
-      <p>Sem surpresas na fatura. Sem lock-in. Cancele quando quiser.</p>
-    </div>
-    <div class="grid-2" style="max-width:680px;margin:0 auto;">
-      <div class="plan-card">
-        <p class="plan-name">Starter</p>
-        <p class="plan-price">R$ 350<span>/mês</span></p>
-        <p class="plan-sub">Até 5 projetos · Até 10 usuários</p>
-        <div class="plan-features">
-          <div class="plan-feat"><i class="ti ti-check" style="color:#16A34A;"></i>Portfólio e Visão Executiva</div>
-          <div class="plan-feat"><i class="ti ti-check" style="color:#16A34A;"></i>Link de atualização para responsáveis</div>
-          <div class="plan-feat"><i class="ti ti-check" style="color:#16A34A;"></i>Controle de budget e lançamentos</div>
-          <div class="plan-feat"><i class="ti ti-check" style="color:#16A34A;"></i>Gantt, alertas e notificações</div>
-          <div class="plan-feat"><i class="ti ti-check" style="color:#16A34A;"></i>Auditoria completa</div>
-          <div class="plan-feat"><i class="ti ti-check" style="color:#16A34A;"></i>Importação/exportação Excel e PDF</div>
-          <div class="plan-feat off"><i class="ti ti-x"></i>Insights executivos com IA</div>
-        </div>
-        <a href="#" class="btn-secondary" style="display:block;text-align:center;padding:12px;">Começar grátis por 14 dias</a>
-      </div>
-      <div class="plan-card featured">
-        <div class="plan-badge">Mais popular</div>
-        <p class="plan-name">Pro</p>
-        <p class="plan-price">R$ 650<span>/mês</span></p>
-        <p class="plan-sub">Projetos e usuários ilimitados</p>
-        <div class="plan-features">
-          <div class="plan-feat"><i class="ti ti-check" style="color:#16A34A;"></i>Tudo do Starter</div>
-          <div class="plan-feat"><i class="ti ti-check" style="color:#16A34A;"></i><strong>Insights executivos com IA</strong></div>
-          <div class="plan-feat"><i class="ti ti-check" style="color:#16A34A;"></i>Projetos ilimitados</div>
-          <div class="plan-feat"><i class="ti ti-check" style="color:#16A34A;"></i>Usuários ilimitados</div>
-          <div class="plan-feat"><i class="ti ti-check" style="color:#16A34A;"></i>Suporte prioritário</div>
-          <div class="plan-feat"><i class="ti ti-check" style="color:#16A34A;"></i>Onboarding assistido</div>
-        </div>
-        <a href="#" class="btn-primary" style="display:flex;justify-content:center;padding:12px;">Começar grátis por 14 dias</a>
-      </div>
-    </div>
-    <p style="text-align:center;font-size:12px;color:#9CA3AF;margin-top:20px;">Precisa de um plano Enterprise para múltiplas unidades? <a href="mailto:contato@pmsuite.com.br" style="color:#2563EB;">Fale conosco</a></p>
-  </div>
-</div>
-
-<hr>
-
-<!-- Depoimentos -->
-<div class="section">
-  <div class="container">
-    <div class="features-header">
-      <h2>O que dizem os PMOs que usam</h2>
-    </div>
-    <div class="grid-2">
-      <div class="testimonial">
-        <p>"Finalmente uma ferramenta que o responsável pela tarefa consegue atualizar sem precisar aprender nada. O link de atualização mudou completamente nossa rotina de acompanhamento."</p>
-        <div class="testimonial-author">
-          <div class="avatar">LP</div>
-          <div><p style="font-size:13px;font-weight:600;">Lariane P.</p><p style="font-size:12px;color:#6B7280;">PMO Sênior · Setor de Saúde</p></div>
-        </div>
-      </div>
-      <div class="testimonial">
-        <p>"A rastreabilidade de budget e a auditoria completa nos pouparam horas de trabalho em prestação de contas para a diretoria. Substituímos três planilhas por uma ferramenta."</p>
-        <div class="testimonial-author">
-          <div class="avatar">DR</div>
-          <div><p style="font-size:13px;font-weight:600;">Daniel R.</p><p style="font-size:12px;color:#6B7280;">Gerente de Projetos · Benefícios</p></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<hr>
-
-<!-- FAQ -->
-<div class="section" style="background:#F9FAFB;">
-  <div class="container" style="max-width:640px;">
-    <div class="features-header">
-      <h2>Perguntas frequentes</h2>
-    </div>
-    <div class="faq-item">
-      <h3>Preciso instalar alguma coisa?</h3>
-      <p>Não. O PM Suite é 100% web — funciona em qualquer browser, no computador ou celular. Sem instalação, sem configuração.</p>
-    </div>
-    <div class="faq-item">
-      <h3>O responsável pela tarefa precisa criar conta?</h3>
-      <p>Não. O link de atualização funciona sem login. O responsável abre o link, atualiza o progresso e pronto.</p>
-    </div>
-    <div class="faq-item">
-      <h3>Posso importar meus cronogramas do Excel?</h3>
-      <p>Sim. O sistema importa planilhas .xlsx com mapeamento automático de colunas e preview antes de confirmar.</p>
-    </div>
-    <div class="faq-item">
-      <h3>Quantos usuários posso ter?</h3>
-      <p>No plano Starter, até 10 usuários. No plano Pro, usuários ilimitados.</p>
-    </div>
-    <div class="faq-item">
-      <h3>O que acontece ao final dos 14 dias grátis?</h3>
-      <p>Você escolhe um plano e insere os dados de pagamento. Se não quiser continuar, seus dados ficam salvos por 30 dias para reativação.</p>
-    </div>
-    <div class="faq-item" style="border-bottom:none;">
-      <h3>Os meus dados estão seguros?</h3>
-      <p>Sim. O PM Suite usa Supabase (PostgreSQL) com políticas de segurança por empresa — seus dados são completamente isolados de outros clientes.</p>
-    </div>
-  </div>
-</div>
-
-<!-- CTA Final -->
-<div class="cta-final">
-  <h2>Pronto para eliminar a fricção?</h2>
-  <p>14 dias grátis. Sem cartão de crédito. Suporte em português.</p>
-  <a href="#planos" class="btn-primary" style="background:#fff;color:#2563EB;padding:14px 36px;font-size:15px;"><i class="ti ti-rocket"></i>Começar agora</a>
-</div>
-
-<!-- Footer -->
 <footer>
-  <p>PM Suite · Gestão de projetos sem fricção · <a href="mailto:contato@pmsuite.com.br" style="color:#2563EB;">contato@pmsuite.com.br</a></p>
-  <p style="margin-top:6px;">© 2026 PM Suite. Todos os direitos reservados.</p>
+  <div class="wrap foot">
+    <span>© 2026 Rudder PM · Gestão de portfólio de projetos e produtos</span>
+    <span><a href="https://rudderpm.com.br/termos.html">Termos</a><a href="https://rudderpm.com.br/privacidade.html">Privacidade</a><a href="https://rudderpm.com.br/dpa.html">DPA</a><a href="mailto:contato@rudderpm.com.br">contato@rudderpm.com.br</a></span>
+  </div>
 </footer>
 
 </body>
