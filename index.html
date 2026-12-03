@@ -69,12 +69,19 @@ header{background:var(--navy);position:sticky;top:0;z-index:50;}
 .chip.pos{background:#EAF3DE;color:var(--green-d);}
 .cap{font-size:11px;color:var(--text3);margin-top:6px;text-align:center;}
 
-/* Primeira tela: ciclo do projeto ao produto */
+/* Mockup: primeira tela com o ciclo do projeto ao produto */
 .hero.ciclo{padding:26px 0 26px;}
-.ciclo-top{max-width:860px;margin:0 auto 22px;text-align:center;}
-.ciclo-top h1{font-size:33px;margin-bottom:10px;}
-.ciclo-top p.lead{max-width:700px;margin:0 auto 16px;font-size:15.5px;}
-.ciclo-top .cta{justify-content:center;}
+.ciclo-top{max-width:1040px;margin:0 auto 24px;display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;text-align:left;}
+.ciclo-top h1{font-size:34px;line-height:1.18;margin-bottom:14px;}
+.ciclo-top p.lead{margin:0 0 18px;font-size:15px;max-width:none;}
+.ciclo-top p.lead strong{display:block;color:#fff;font-size:16.5px;margin-bottom:4px;}
+.ciclo-top p.lead br{display:none;}
+.ciclo-top .cta{justify-content:flex-start;}
+.bens{list-style:none;display:grid;gap:0;margin:0;border-left:2px solid rgba(242,163,58,.55);padding-left:22px;}
+.bens li{display:flex;gap:12px;align-items:flex-start;font-size:14.5px;line-height:1.5;color:#dbe6f0;padding:12px 0;border-top:1px solid rgba(255,255,255,.1);}
+.bens li:first-child{border-top:0;padding-top:2px;}
+.bens li:last-child{padding-bottom:2px;}
+.bens i{color:var(--amber);font-size:20px;margin-top:1px;}
 .trilha{max-width:1040px;margin:0 auto;}
 .trilha-grupos{display:grid;grid-template-columns:5fr 3fr;gap:0;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px;}
 .trilha-grupos span{padding:0 0 6px;margin:0 10px;border-bottom:2px solid;text-align:center;}
@@ -97,6 +104,10 @@ header{background:var(--navy);position:sticky;top:0;z-index:50;}
 .no:focus-visible{outline:2px solid var(--amber);outline-offset:2px;border-radius:6px;}
 .etapa{max-width:1040px;margin:16px auto 0;background:#fff;color:var(--text);border-radius:14px;box-shadow:0 18px 50px rgba(0,0,0,.35);display:grid;grid-template-columns:.92fr 1.08fr;gap:22px;padding:16px 16px 16px 24px;min-height:284px;align-items:stretch;}
 .etapa h2{font-size:24px;line-height:1.2;margin-bottom:14px;}
+.etapa{position:relative;overflow:hidden;}
+.et-prog{position:absolute;left:0;right:0;top:0;height:3px;background:rgba(0,0,0,.05);}
+.et-prog i{display:block;height:100%;width:0;background:var(--sky);}
+.etapa.prod .et-prog i{background:var(--green);}
 .etapa-txt{align-self:center;}
 .et-f{list-style:none;display:grid;gap:9px;}
 .et-f li{display:flex;gap:10px;align-items:flex-start;}
@@ -123,7 +134,8 @@ header{background:var(--navy);position:sticky;top:0;z-index:50;}
 .sempre strong{display:block;font-size:13px;color:#fff;}
 .sempre span{display:block;font-size:12px;line-height:1.45;color:#c9d8e6;}
 @media(max-width:860px){
-  .ciclo-top h1{font-size:29px;}
+  .ciclo-top{grid-template-columns:1fr;gap:22px;}
+  .ciclo-top h1{font-size:27px;}
   .trilha{overflow-x:auto;padding-bottom:4px;}
   .trilha-grupos,.trilha-linha{min-width:680px;}
   .etapa{grid-template-columns:1fr;gap:14px;padding:16px;min-height:0;}
@@ -266,13 +278,20 @@ footer a:hover{color:#fff;}
 <div class="hero ciclo" id="ciclo">
   <div class="wrap">
     <div class="ciclo-top">
-      <p class="eyebrow">Gestão de portfólio de projetos e produtos</p>
-      <h1>Do pedido ao retorno: o ciclo inteiro do projeto e do produto em um só lugar</h1>
-      <p class="lead">A maioria das empresas acompanha o projeto só até a entrega. O Rudder PM acompanha da solicitação até a receita do produto, com quem executa atualizando direto no sistema.</p>
+      <div class="ct-l">
+      <p class="eyebrow">Do projeto ao produto</p>
+      <h1>Gestão de portfólio de projetos e produtos em um só lugar</h1>
+      <p class="lead"><strong>Menos reunião de status = Maior produtividade e controle.</strong><br>Quem executa atualiza direto no sistema, o PMO e o PO configuram as rotinas e monitoram, e a direção acompanha tudo em tempo real.</p>
       <div class="cta">
         <a class="btn btn-p" href="#teste"><i class="ti ti-rocket"></i>Testar por 30 dias</a>
         <a class="btn btn-s" href="#como-funciona">Ver como funciona</a>
       </div>
+      </div>
+      <ul class="bens">
+        <li><i class="ti ti-filter"></i><span>Organize a entrada de projetos e a evolução dos produtos, com critérios de priorização e fluxos de aprovação nas regras da sua empresa.</span></li>
+        <li><i class="ti ti-activity"></i><span>Acompanhe em tempo real o andamento, a execução dos custos e o retorno dos investimentos.</span></li>
+        <li><i class="ti ti-road"></i><span>Monitore a evolução do seu portfólio de produtos, do roadmap à receita.</span></li>
+      </ul>
     </div>
 
     <div class="trilha" role="tablist" aria-label="Etapas do ciclo de projeto e produto">
@@ -283,7 +302,8 @@ footer a:hover{color:#fff;}
       <div class="trilha-linha" id="trilha"></div>
     </div>
 
-    <div class="etapa" id="etapa" role="tabpanel" aria-live="polite">
+    <div class="etapa" id="etapa" role="tabpanel">
+      <div class="et-prog" id="et-prog" aria-hidden="true"><i></i></div>
       <div class="etapa-txt">
         <h2 id="et-t"></h2>
         <ul class="et-f" id="et-f"></ul>
@@ -563,10 +583,10 @@ footer a:hover{color:#fff;}
 </script>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Tela do sistema ampliada"><div class="lb-c"><button type="button" id="lb-x" class="lb-x" aria-label="Fechar">&times;</button><img id="lb-img" alt=""><p id="lb-t"></p></div></div>
 <script>
-/* Primeira tela: ciclo do projeto ao produto */
+/* Mockup: ciclo do projeto ao produto na primeira tela */
 (function () {
   var E = [
-    { n: 'Solicitação', t: 'O pedido entra por um funil, não por e-mail', f: [['ti-forms', 'Pedido por formulário', 'As áreas pedem melhorias e projetos novos e acompanham a resposta em Minhas Solicitações.'], ['ti-filter', 'Funil por porte', 'Pelo custo e pelo prazo, o pedido cai numa faixa (P, M ou G) e percorre só as etapas de avaliação que o porte exige, até a decisão de investir.']],
+    { n: 'Solicitação', t: 'O pedido entra por um funil, não por e‑mail', f: [['ti-forms', 'Pedido por formulário', 'As áreas pedem melhorias e projetos novos e acompanham a resposta em Minhas Solicitações.'], ['ti-filter', 'Funil por porte', 'Pelo custo e pelo prazo, o pedido cai numa faixa (P, M ou G) e percorre só as etapas de avaliação que o porte exige, até a decisão de investir.']],
       img: '1-solicitacao', alt: 'Funil de solicitações de novos projetos, com faixa e fase de cada pedido' },
     { n: 'Planejamento', t: 'Comece pelo cronograma que você já tem', f: [['ti-timeline', 'Gantt com épicos e marcos', 'Cronograma por épico, feature, fornecedor / área ou pessoa, com marcos, pré-requisitos e o impacto de cada replanejamento em dias.'], ['ti-file-spreadsheet', 'Excel na entrada e na saída', 'Importe o cronograma que já existe em planilha e atualize várias atividades de uma vez pelo Excel.']],
       img: '2-planejamento', alt: 'Cronograma do projeto em Gantt, com os marcos no topo' },
@@ -603,8 +623,11 @@ footer a:hover{color:#fff;}
     document.getElementById('et-f').innerHTML = e.f.map(function (x) { return '<li><i class="ti ' + x[0] + '"></i><div><strong>' + esc(x[1]) + '</strong><span>' + esc(x[2]) + '</span></div></li>'; }).join('');
     var im = document.getElementById('et-img'); im.src = 'img/ciclo/' + e.img + '.png'; im.alt = e.alt;
   }
-  var timer = null;
-  function parar() { if (timer) { clearInterval(timer); timer = null; } }
+  // Avanço automático: as etapas passam sozinhas até a pessoa clicar em uma delas (ou ampliar uma tela).
+  // Com o mouse em cima do cartão, ou com a primeira tela fora da vista, o avanço espera.
+  var TEMPO = 8000, clicou = false, sobre = false, visivel = true, desde = 0, gasto = 0;
+  var cartao = document.getElementById('etapa'), barra = document.getElementById('et-prog');
+  function parar() { clicou = true; if (barra) barra.style.display = 'none'; }
   mostrar(0);
   E.forEach(function (e) { var p = new Image(); p.src = 'img/ciclo/' + e.img + '.png'; });   // já deixa as outras carregadas
   var lb = document.getElementById('lb'), lbi = document.getElementById('lb-img');
@@ -617,12 +640,35 @@ footer a:hover{color:#fff;}
   lb.addEventListener('click', function (ev) { if (ev.target === lb || ev.target.id === 'lb-x') fechar(); });
   document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') fechar(); });
   var calmo = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // no celular a altura do cartão muda de etapa para etapa: sem avanço automático, para a página não pular
-  var largo = !window.matchMedia || window.matchMedia('(min-width: 861px)').matches;
-  if (!calmo && largo) {
-    timer = setInterval(function () { mostrar((atual + 1) % E.length); }, 8000);
-    var cartao = document.getElementById('etapa');
-    cartao.addEventListener('mouseenter', parar); cartao.addEventListener('focusin', parar);
+  // No celular a altura do cartão muda de etapa para etapa: reserva a maior, para a página não pular a cada troca
+  function reservaAltura() {
+    cartao.style.minHeight = '';
+    if (clicou || calmo || !window.matchMedia || window.matchMedia('(min-width: 861px)').matches) return;
+    var era = atual, maior = 0;
+    for (var k = 0; k < E.length; k++) { mostrar(k); maior = Math.max(maior, cartao.offsetHeight); }
+    mostrar(era);
+    cartao.style.minHeight = maior + 'px';
+  }
+  // mantém a etapa ativa à vista na linha do tempo, quando ela rola para o lado (celular)
+  function centraNo() {
+    var cx = document.querySelector('.trilha'), no = trilha.querySelectorAll('.no')[atual];
+    if (cx && no && cx.scrollWidth > cx.clientWidth) cx.scrollLeft = no.offsetLeft - (cx.clientWidth - no.offsetWidth) / 2;
+  }
+  if (calmo) { parar(); } else {
+    cartao.addEventListener('mouseenter', function () { sobre = true; });
+    cartao.addEventListener('mouseleave', function () { sobre = false; });
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (v) { visivel = v[0].isIntersecting; }, { threshold: .35 }).observe(cartao);
+    window.addEventListener('load', reservaAltura);
+    var rz; window.addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(reservaAltura, 200); });
+    desde = Date.now();
+    setInterval(function () {
+      var agora = Date.now();
+      if (clicou) return;
+      if (!sobre && visivel && !document.hidden && !lb.classList.contains('on')) gasto += agora - desde;
+      desde = agora;
+      if (gasto >= TEMPO) { gasto = 0; mostrar((atual + 1) % E.length); centraNo(); }
+      if (barra) barra.firstChild.style.width = Math.min(100, gasto / TEMPO * 100) + '%';
+    }, 100);
   }
 })();
 </script>
