@@ -136,6 +136,8 @@ section{padding:72px 0;}
 .f.erro input,.f.erro select{border-color:var(--red);}
 .f .msg{font-size:12px;color:var(--red);display:none;}
 .f.erro .msg{display:block;}
+.f .dica{font-size:12px;color:#6B7280;}
+.f .dica a{color:inherit;text-decoration:underline;}
 .aceite{display:flex;gap:9px;align-items:flex-start;font-size:13px;color:var(--text2);line-height:1.5;}
 .aceite input{width:17px;height:17px;margin-top:2px;flex-shrink:0;}
 .f.erro .aceite{color:var(--red);}
@@ -346,7 +348,7 @@ footer a:hover{color:#fff;}
       <form id="trial-form" novalidate>
         <div class="fg">
           <div class="f full" data-c="empresa_nome"><label for="t-empresa">Empresa</label><input id="t-empresa" name="empresa_nome" type="text" maxlength="120" autocomplete="organization" required><span class="msg">Informe o nome da empresa.</span></div>
-          <div class="f" data-c="cnpj"><label for="t-cnpj">CNPJ</label><input id="t-cnpj" name="cnpj" type="text" maxlength="18" placeholder="00.000.000/0000-00" autocomplete="off" autocapitalize="characters" spellcheck="false" required><span class="msg">CNPJ inválido.</span></div>
+          <div class="f" data-c="cnpj"><label for="t-cnpj">CNPJ</label><input id="t-cnpj" name="cnpj" type="text" maxlength="18" placeholder="00.000.000/0000-00" autocomplete="off" autocapitalize="characters" spellcheck="false" required><span class="msg">CNPJ inválido.</span><span class="dica">Não tem CNPJ? <a href="mailto:contato@rudderpm.com.br?subject=Teste%20do%20Rudder%20PM%20sem%20CNPJ">Fale com a gente</a>.</span></div>
           <div class="f" data-c="telefone"><label for="t-fone">Telefone / WhatsApp</label><input id="t-fone" name="telefone" type="tel" inputmode="tel" maxlength="19" placeholder="(11) 90000-0000" autocomplete="tel" required><span class="msg">Informe DDD e número.</span></div>
           <div class="f" data-c="responsavel_nome"><label for="t-nome">Seu nome</label><input id="t-nome" name="responsavel_nome" type="text" maxlength="120" autocomplete="name" required><span class="msg">Informe o seu nome.</span></div>
           <div class="f" data-c="cargo"><label for="t-cargo">Cargo <span>(opcional)</span></label><input id="t-cargo" name="cargo" type="text" maxlength="80" autocomplete="organization-title"><span class="msg">Texto longo demais.</span></div>
