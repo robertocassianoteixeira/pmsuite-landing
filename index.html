@@ -69,6 +69,71 @@ header{background:var(--navy);position:sticky;top:0;z-index:50;}
 .chip.pos{background:#EAF3DE;color:var(--green-d);}
 .cap{font-size:11px;color:var(--text3);margin-top:6px;text-align:center;}
 
+/* Primeira tela: ciclo do projeto ao produto */
+.hero.ciclo{padding:26px 0 26px;}
+.ciclo-top{max-width:860px;margin:0 auto 22px;text-align:center;}
+.ciclo-top h1{font-size:33px;margin-bottom:10px;}
+.ciclo-top p.lead{max-width:700px;margin:0 auto 16px;font-size:15.5px;}
+.ciclo-top .cta{justify-content:center;}
+.trilha{max-width:1040px;margin:0 auto;}
+.trilha-grupos{display:grid;grid-template-columns:5fr 3fr;gap:0;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px;}
+.trilha-grupos span{padding:0 0 6px;margin:0 10px;border-bottom:2px solid;text-align:center;}
+.g-proj{color:var(--sky);border-color:rgba(74,159,224,.55);}
+.g-prod{color:var(--green);border-color:rgba(61,187,107,.55);}
+.trilha-linha{display:grid;grid-template-columns:repeat(8,1fr);position:relative;}
+.no{position:relative;background:none;border:0;color:#9fb3c6;font:inherit;font-size:12.5px;font-weight:500;cursor:pointer;padding:26px 4px 6px;text-align:center;line-height:1.25;}
+.no::before{content:"";position:absolute;top:9px;left:0;right:0;height:2px;background:rgba(74,159,224,.45);}
+.no.prod::before{background:rgba(61,187,107,.45);}
+.no:first-child::before{left:50%;}
+.no:last-child::before{right:50%;}
+.no::after{content:"";position:absolute;top:3px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--navy-d);border:2px solid var(--sky);transition:transform .2s,box-shadow .2s,background .2s;}
+.no.prod::after{border-color:var(--green);}
+.no:hover{color:#fff;}
+.no.on{color:#fff;font-weight:700;}
+.no.on::after{background:var(--sky);transform:scale(1.25);box-shadow:0 0 0 6px rgba(74,159,224,.22);}
+.no.prod.on::after{background:var(--green);box-shadow:0 0 0 6px rgba(61,187,107,.22);}
+.no.feito::after{background:var(--sky);}
+.no.prod.feito::after{background:var(--green);}
+.no:focus-visible{outline:2px solid var(--amber);outline-offset:2px;border-radius:6px;}
+.etapa{max-width:1040px;margin:16px auto 0;background:#fff;color:var(--text);border-radius:14px;box-shadow:0 18px 50px rgba(0,0,0,.35);display:grid;grid-template-columns:.92fr 1.08fr;gap:22px;padding:16px 16px 16px 24px;min-height:284px;align-items:stretch;}
+.etapa h2{font-size:24px;line-height:1.2;margin-bottom:14px;}
+.etapa-txt{align-self:center;}
+.et-f{list-style:none;display:grid;gap:9px;}
+.et-f li{display:flex;gap:10px;align-items:flex-start;}
+.et-f li>i{flex:0 0 28px;height:28px;border-radius:7px;background:var(--blue-l);color:var(--blue);display:flex;align-items:center;justify-content:center;font-size:16px;margin-top:1px;}
+.etapa.prod .et-f li>i{background:#EAF3DE;color:var(--green-d);}
+.et-f strong{display:block;font-size:13.5px;line-height:1.3;color:var(--text);}
+.et-f span{display:block;font-size:12.5px;line-height:1.45;color:var(--text2);}
+.etapa-img{position:relative;display:block;width:100%;padding:0;border:1px solid var(--border);border-radius:10px;overflow:hidden;background:#fff;cursor:zoom-in;line-height:0;}
+.etapa-img{align-self:center;}
+.etapa-img img{width:100%;height:auto;max-height:250px;object-fit:cover;object-position:left top;display:block;}
+.etapa-img .lupa{position:absolute;right:8px;bottom:8px;display:flex;align-items:center;gap:5px;font:600 11.5px/1 inherit;font-family:inherit;color:#fff;background:rgba(12,34,56,.82);padding:6px 9px;border-radius:14px;opacity:0;transition:opacity .15s;}
+.etapa-img:hover .lupa,.etapa-img:focus-visible .lupa{opacity:1;}
+.etapa-img:focus-visible{outline:2px solid var(--amber);outline-offset:2px;}
+.lb{position:fixed;inset:0;z-index:200;background:rgba(8,20,34,.86);display:none;align-items:center;justify-content:center;padding:20px;}
+.lb.on{display:flex;}
+.lb-c{position:relative;max-width:min(1120px,96vw);}
+.lb-c img{display:block;max-width:100%;max-height:82vh;border-radius:10px;background:#fff;box-shadow:0 20px 60px rgba(0,0,0,.5);}
+.lb-c p{color:#dbe6f0;font-size:13px;margin-top:10px;text-align:center;}
+.lb-x{position:absolute;top:-14px;right:-14px;width:34px;height:34px;border-radius:50%;border:0;background:#fff;color:var(--navy-d);font-size:22px;line-height:1;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.4);}
+.sempre-t{max-width:1040px;margin:18px auto 8px;font-weight:700;color:#fff;text-transform:uppercase;font-size:11px;letter-spacing:.08em;}
+.sempre{max-width:1040px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+.sempre>div{display:flex;gap:10px;align-items:flex-start;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:10px 12px;}
+.sempre>div>i{color:var(--amber);font-size:18px;margin-top:1px;}
+.sempre strong{display:block;font-size:13px;color:#fff;}
+.sempre span{display:block;font-size:12px;line-height:1.45;color:#c9d8e6;}
+@media(max-width:860px){
+  .ciclo-top h1{font-size:29px;}
+  .trilha{overflow-x:auto;padding-bottom:4px;}
+  .trilha-grupos,.trilha-linha{min-width:680px;}
+  .etapa{grid-template-columns:1fr;gap:14px;padding:16px;min-height:0;}
+  .etapa h2{font-size:21px;}
+  .etapa-img img{max-height:none;}
+  .sempre{grid-template-columns:1fr;}
+  .etapa-img .lupa{opacity:1;}
+}
+@media(prefers-reduced-motion:reduce){.no::after{transition:none;}}
+
 /* Seções */
 section{padding:72px 0;}
 .alt{background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
@@ -189,7 +254,7 @@ footer a:hover{color:#fff;}
       <span class="wm">Rudder<span>PM</span></span>
     </a>
     <nav class="menu">
-      <a class="lk" href="#funcionalidades">Funcionalidades</a>
+      <a class="lk" href="#ciclo">Funcionalidades</a>
       <a class="lk" href="#como-funciona">Como funciona</a>
       <a class="lk" href="#para-quem">Para quem é</a>
       <a class="lk" href="#seguranca">Segurança</a>
@@ -198,79 +263,45 @@ footer a:hover{color:#fff;}
   </div>
 </header>
 
-<div class="hero">
-  <div class="wrap hero-g">
-    <div>
+<div class="hero ciclo" id="ciclo">
+  <div class="wrap">
+    <div class="ciclo-top">
       <p class="eyebrow">Gestão de portfólio de projetos e produtos</p>
-      <h1>O rumo de cada projeto e de cada produto, sem correr atrás de status</h1>
-      <p class="lead">Quem executa atualiza direto no Rudder PM. O PMO e o PO acompanham entrega, execução, tempo e custos em uma tela, com alertas e status report prontos para a reunião.</p>
+      <h1>Do pedido ao retorno: o ciclo inteiro do projeto e do produto em um só lugar</h1>
+      <p class="lead">A maioria das empresas acompanha o projeto só até a entrega. O Rudder PM acompanha da solicitação até a receita do produto, com quem executa atualizando direto no sistema.</p>
       <div class="cta">
         <a class="btn btn-p" href="#teste"><i class="ti ti-rocket"></i>Testar por 30 dias</a>
         <a class="btn btn-s" href="#como-funciona">Ver como funciona</a>
       </div>
-      <p class="note">Sem cartão de crédito. 100% web, em português.</p>
     </div>
-    <div>
-      <div class="panel" aria-label="Exemplo do painel de andamento de um projeto">
-        <div class="panel-h"><b>Implantação do novo ERP</b><span class="flag">Atenção</span></div>
-        <div class="kpi">
-          <div class="kpi-t"><span>1 · Avanço de entrega</span><strong>48%</strong></div>
-          <div class="bar"><i style="width:48%;background:var(--green);"></i><span class="mk" style="left:56%;"></span><span class="hj" style="left:62%;"></span></div>
-          <div class="kpi-f"><span class="chip neg">−8 p.p. vs. projetado</span><span class="chip neg">−14 p.p. vs. tempo</span></div>
-        </div>
-        <div class="kpi">
-          <div class="kpi-t"><span>2 · Avanço de execução</span><strong>61%</strong></div>
-          <div class="bar"><i style="width:61%;background:var(--sky);"></i><span class="mk" style="left:56%;"></span><span class="hj" style="left:62%;"></span></div>
-          <div class="kpi-f"><span class="chip pos">+5 p.p. vs. projetado</span><span class="chip">13% executado, não entregue</span></div>
-        </div>
-        <div class="kpi" style="margin-bottom:0;">
-          <div class="kpi-t"><span>3 · Tempo decorrido</span><strong>62%</strong></div>
-          <div class="bar"><i style="width:62%;background:var(--amber);"></i></div>
-          <div class="kpi-f"><span class="chip">68 dias restantes</span><span class="chip">3 replanejadas · +21 dias</span></div>
-        </div>
-        <p class="cap">Exemplo ilustrativo do painel de andamento.</p>
+
+    <div class="trilha" role="tablist" aria-label="Etapas do ciclo de projeto e produto">
+      <div class="trilha-grupos" aria-hidden="true">
+        <span class="g-proj">Projeto</span>
+        <span class="g-prod">Produto</span>
       </div>
+      <div class="trilha-linha" id="trilha"></div>
     </div>
+
+    <div class="etapa" id="etapa" role="tabpanel" aria-live="polite">
+      <div class="etapa-txt">
+        <h2 id="et-t"></h2>
+        <ul class="et-f" id="et-f"></ul>
+      </div>
+      <button class="etapa-img" id="et-zoom" type="button" aria-label="Ampliar a tela do sistema"><img id="et-img" alt=""><span class="lupa"><i class="ti ti-zoom-in"></i>Ampliar</span></button>
+    </div>
+
+    <p class="sempre-t">Em todas as etapas</p>
+    <div class="sempre">
+      <div><i class="ti ti-device-tv"></i><div><strong>Gestão à vista</strong><span>O modo painel coloca a carteira em andamento na TV da sala, atualizada sozinha.</span></div></div>
+      <div><i class="ti ti-sparkles"></i><div><strong>Insights com IA</strong><span>Um resumo executivo do projeto: situação atual, riscos, recomendações e próximos passos.</span></div></div>
+      <div><i class="ti ti-mail-fast"></i><div><strong>Fila diária por e-mail</strong><span>O PMO e o PO recebem o que entrou na fila e depende deles: aprovações, replanejamentos, propostas e demandas.</span></div></div>
+    </div>
+    <p class="note" style="text-align:center;">Sem cartão de crédito. 100% web, em português. Telas do sistema, com dados de demonstração.</p>
   </div>
 </div>
 
-<section id="funcionalidades">
-  <div class="wrap">
-    <div class="sh">
-      <h2>Tudo o que o portfólio precisa, em um só lugar</h2>
-      <p>Projetos com começo e fim, produtos em evolução contínua e a rotina de quem acompanha os dois.</p>
-    </div>
-
-    <p class="grp" style="--c:var(--sky);">Projetos</p>
-    <div class="g3">
-      <div class="card"><div class="ic"><i class="ti ti-gauge"></i></div><h3>Entrega, execução e tempo</h3><p>Três avanços lado a lado, comparados com o projetado para hoje e com o calendário. A bandeira e os alertas mostram onde agir primeiro.</p></div>
-      <div class="card"><div class="ic"><i class="ti ti-timeline"></i></div><h3>Gantt com épicos e marcos</h3><p>Cronograma por épico, feature, fornecedor / área ou pessoa, com marcos, pré-requisitos e o impacto de cada replanejamento em dias.</p></div>
-      <div class="card"><div class="ic"><i class="ti ti-receipt-2"></i></div><h3>Custos e Business Case</h3><p>Orçado e pago mês a mês, com as entregas no mesmo gráfico. A receita realizada entra no Business Case para medir o retorno.</p></div>
-      <div class="card"><div class="ic"><i class="ti ti-alert-triangle"></i></div><h3>Riscos</h3><p>Riscos por projeto, com probabilidade, impacto e plano de resposta, refletidos nos alertas da visão geral.</p></div>
-      <div class="card"><div class="ic"><i class="ti ti-file-type-pdf"></i></div><h3>Status report em PDF</h3><p>O painel de andamento, os alertas e as entregas saem prontos para enviar ao sponsor, com um clique.</p></div>
-      <div class="card"><div class="ic"><i class="ti ti-device-tv"></i></div><h3>Gestão à vista</h3><p>O modo painel coloca a carteira em andamento na TV da sala, atualizada sozinha.</p></div>
-    </div>
-
-    <p class="grp" style="--c:var(--amber);">Produtos</p>
-    <div class="g3">
-      <div class="card"><div class="ic"><i class="ti ti-road"></i></div><h3>Roadmap de atividades</h3><p>As atividades do produto por versão, etapa e fornecedor / área, com a entrega em homologação acompanhada de perto.</p></div>
-      <div class="card"><div class="ic"><i class="ti ti-run"></i></div><h3>Sprints com capacidade</h3><p>Planeje a sprint pela capacidade de cada responsável e acompanhe o que foi comprometido, o que entrou depois e o que ficou.</p></div>
-      <div class="card"><div class="ic"><i class="ti ti-message-question"></i></div><h3>Demandas e priorização</h3><p>As áreas pedem melhorias e projetos novos, o PO conversa com quem pediu e prioriza pelo score definido pela empresa.</p></div>
-    </div>
-
-    <p class="grp" style="--c:var(--green);">Rotina de acompanhamento</p>
-    <div class="g3">
-      <div class="card"><div class="ic"><i class="ti ti-link"></i></div><h3>Link de atualização</h3><p>O responsável recebe por e-mail o link das atividades dele e informa o andamento sem precisar de usuário e senha. As rodadas podem ser agendadas.</p></div>
-      <div class="card"><div class="ic"><i class="ti ti-layout-kanban"></i></div><h3>Painel do responsável</h3><p>Quem executa vê tudo o que está em seu nome, em todos os projetos e produtos, em lista ou Kanban, e atualiza, replaneja ou sinaliza bloqueio.</p></div>
-      <div class="card"><div class="ic"><i class="ti ti-circle-check"></i></div><h3>Aprovação de entregas</h3><p>Atividade em 100% só conta como entregue depois de aprovada. A validação pode ser encaminhada por e-mail a quem recebe a entrega.</p></div>
-      <div class="card"><div class="ic"><i class="ti ti-mail-fast"></i></div><h3>Fila diária por e-mail</h3><p>O PMO e o PO recebem o que entrou na fila e depende deles: aprovações, replanejamentos, propostas e demandas.</p></div>
-      <div class="card"><div class="ic"><i class="ti ti-sparkles"></i></div><h3>Insights com IA</h3><p>Um resumo executivo do projeto: situação atual, riscos, recomendações e próximos passos.</p></div>
-      <div class="card"><div class="ic"><i class="ti ti-file-spreadsheet"></i></div><h3>Excel na entrada e na saída</h3><p>Importe o cronograma que já existe em planilha e atualize várias atividades de uma vez pelo Excel.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="alt" id="como-funciona">
+<section id="como-funciona">
   <div class="wrap">
     <div class="sh">
       <h2>Como funciona na prática</h2>
@@ -286,7 +317,7 @@ footer a:hover{color:#fff;}
   </div>
 </section>
 
-<section id="para-quem">
+<section class="alt" id="para-quem">
   <div class="wrap">
     <div class="sh">
       <h2>Para quem é</h2>
@@ -303,7 +334,7 @@ footer a:hover{color:#fff;}
   </div>
 </section>
 
-<section class="alt" id="seguranca">
+<section id="seguranca">
   <div class="wrap">
     <div class="sh">
       <h2>Segurança e conformidade</h2>
@@ -528,6 +559,71 @@ footer a:hover{color:#fff;}
         avisar('Sem conexão com o servidor. Tente de novo ou escreva para contato@rudderpm.com.br.');
       });
   });
+})();
+</script>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Tela do sistema ampliada"><div class="lb-c"><button type="button" id="lb-x" class="lb-x" aria-label="Fechar">&times;</button><img id="lb-img" alt=""><p id="lb-t"></p></div></div>
+<script>
+/* Primeira tela: ciclo do projeto ao produto */
+(function () {
+  var E = [
+    { n: 'Solicitação', t: 'O pedido entra por um funil, não por e-mail', f: [['ti-forms', 'Pedido por formulário', 'As áreas pedem melhorias e projetos novos e acompanham a resposta em Minhas Solicitações.'], ['ti-filter', 'Funil por porte', 'Pelo custo e pelo prazo, o pedido cai numa faixa (P, M ou G) e percorre só as etapas de avaliação que o porte exige, até a decisão de investir.']],
+      img: '1-solicitacao', alt: 'Funil de solicitações de novos projetos, com faixa e fase de cada pedido' },
+    { n: 'Planejamento', t: 'Comece pelo cronograma que você já tem', f: [['ti-timeline', 'Gantt com épicos e marcos', 'Cronograma por épico, feature, fornecedor / área ou pessoa, com marcos, pré-requisitos e o impacto de cada replanejamento em dias.'], ['ti-file-spreadsheet', 'Excel na entrada e na saída', 'Importe o cronograma que já existe em planilha e atualize várias atividades de uma vez pelo Excel.']],
+      img: '2-planejamento', alt: 'Cronograma do projeto em Gantt, com os marcos no topo' },
+    { n: 'Execução', t: 'Quem executa atualiza. Você só aprova', f: [['ti-link', 'Link de atualização', 'O responsável recebe por e-mail o link das atividades dele e informa o andamento sem usuário e senha, sem ocupar uma licença. As rodadas podem ser agendadas.'], ['ti-layout-kanban', 'Painel do responsável', 'Quem executa vê tudo o que está em seu nome, em lista ou Kanban, e atualiza, replaneja ou sinaliza bloqueio.'], ['ti-circle-check', 'Aprovação de entregas', 'Atividade em 100% só conta como entregue depois de aprovada. A validação pode ser encaminhada por e-mail a quem recebe a entrega.']],
+      img: '3-execucao', alt: 'Link de atualização aberto pelo responsável, com o percentual da atividade' },
+    { n: 'Custos e riscos', t: 'Custos sob controle, lançamento a lançamento', f: [['ti-receipt-2', 'Custos', 'Orçado e pago mês a mês, com as entregas no mesmo gráfico, e o saldo do budget sempre à vista.'], ['ti-alert-triangle', 'Riscos', 'Riscos por projeto, com probabilidade, impacto e plano de resposta, refletidos nos alertas da visão geral.']],
+      img: '4-custos', alt: 'Controle de budget do projeto: planejado, orçado, pago e saldo' },
+    { n: 'Entrega', t: 'Status report pronto para a reunião', f: [['ti-gauge', 'Entrega, execução e tempo', 'Três avanços lado a lado, comparados com o projetado para hoje e com o calendário. A bandeira e os alertas mostram onde agir primeiro.'], ['ti-file-type-pdf', 'Status report em PDF', 'O painel de andamento, os alertas e as entregas saem prontos para enviar ao sponsor, com um clique.'], ['ti-trending-up', 'Acompanhamento do Business Case', 'Depois da entrega, a receita realizada entra no Business Case e mostra o breakeven e o payback contra o que foi previsto.']],
+      img: '5-entrega', alt: 'Visão Geral do projeto: avanço de entrega, de execução e tempo decorrido' },
+    { n: 'Roadmap', prod: 1, t: 'O projeto não termina na entrega: vira produto', f: [['ti-road', 'Roadmap de atividades', 'As atividades do produto por versão, etapa e fornecedor / área, com a entrega em homologação acompanhada de perto.'], ['ti-message-question', 'Demandas e priorização', 'O PO conversa com quem pediu e prioriza pelo score definido pela empresa.']],
+      img: '6-roadmap', alt: 'Roadmap do produto, com as sprints no topo' },
+    { n: 'Sprints', prod: 1, t: 'Sprints planejadas pela capacidade do time', f: [['ti-run', 'Sprints com capacidade', 'Planeje a sprint pela capacidade de cada responsável e acompanhe o que foi comprometido, o que entrou depois e o que ficou.'], ['ti-messages', 'Review e retrospectiva', 'O fechamento da sprint registra o que foi entregue, o que foi bem e as ações de melhoria.']],
+      img: '7-sprints', alt: 'Lista de sprints do produto, com pontos comprometidos e capacidade' },
+    { n: 'Receita', prod: 1, t: 'E depois da entrega, quem acompanha o retorno?', f: [['ti-target-arrow', 'Receita do produto', 'A receita é lançada mês a mês, com a meta definida com antecedência.'], ['ti-chart-bar', 'Meta x realizado', 'O atingimento aparece mês a mês e no acumulado de 12 meses.']],
+      img: '8-receita', alt: 'Receita do produto mês a mês, meta contra realizado' }
+  ];
+  var trilha = document.getElementById('trilha'); if (!trilha) return;
+  var esc = function (v) { return String(v).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  E.forEach(function (e, i) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'no' + (e.prod ? ' prod' : ''); b.setAttribute('role', 'tab'); b.textContent = e.n;
+    b.addEventListener('click', function () { parar(); mostrar(i); });
+    trilha.appendChild(b);
+  });
+
+  var atual = -1;
+  function mostrar(i) {
+    atual = i; var e = E[i];
+    [].forEach.call(trilha.querySelectorAll('.no'), function (b, k) {
+      b.classList.toggle('on', k === i); b.classList.toggle('feito', k < i); b.setAttribute('aria-selected', k === i ? 'true' : 'false');
+    });
+    document.getElementById('etapa').classList.toggle('prod', !!e.prod);
+    document.getElementById('et-t').textContent = e.t;
+    document.getElementById('et-f').innerHTML = e.f.map(function (x) { return '<li><i class="ti ' + x[0] + '"></i><div><strong>' + esc(x[1]) + '</strong><span>' + esc(x[2]) + '</span></div></li>'; }).join('');
+    var im = document.getElementById('et-img'); im.src = 'img/ciclo/' + e.img + '.png'; im.alt = e.alt;
+  }
+  var timer = null;
+  function parar() { if (timer) { clearInterval(timer); timer = null; } }
+  mostrar(0);
+  E.forEach(function (e) { var p = new Image(); p.src = 'img/ciclo/' + e.img + '.png'; });   // já deixa as outras carregadas
+  var lb = document.getElementById('lb'), lbi = document.getElementById('lb-img');
+  function fechar() { lb.classList.remove('on'); }
+  document.getElementById('et-zoom').addEventListener('click', function () {
+    parar(); lbi.src = document.getElementById('et-img').src; lbi.alt = E[atual].alt;
+    document.getElementById('lb-t').textContent = E[atual].n + ': ' + E[atual].alt;
+    lb.classList.add('on'); document.getElementById('lb-x').focus();
+  });
+  lb.addEventListener('click', function (ev) { if (ev.target === lb || ev.target.id === 'lb-x') fechar(); });
+  document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') fechar(); });
+  var calmo = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // no celular a altura do cartão muda de etapa para etapa: sem avanço automático, para a página não pular
+  var largo = !window.matchMedia || window.matchMedia('(min-width: 861px)').matches;
+  if (!calmo && largo) {
+    timer = setInterval(function () { mostrar((atual + 1) % E.length); }, 8000);
+    var cartao = document.getElementById('etapa');
+    cartao.addEventListener('mouseenter', parar); cartao.addEventListener('focusin', parar);
+  }
 })();
 </script>
 </body>
