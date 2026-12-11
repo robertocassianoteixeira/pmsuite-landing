@@ -410,9 +410,9 @@ footer a:hover{color:#fff;}
           <div class="isca" aria-hidden="true"><label for="t-site">Site</label><input id="t-site" name="site" type="text" tabindex="-1" autocomplete="off"></div>
           <div class="f full" data-c="aceite"><label class="aceite" style="font-weight:400;"><input id="t-aceite" name="aceite" type="checkbox" required><span>Li e aceito os <a href="https://rudderpm.com.br/termos.html" target="_blank" rel="noopener">Termos de Uso</a>, a <a href="https://rudderpm.com.br/privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a> e o <a href="https://rudderpm.com.br/dpa.html" target="_blank" rel="noopener">Acordo de Tratamento de Dados</a>.</span></label><span class="msg">Marque o aceite para enviar.</span></div>
         </div>
+        <p class="form-rod">Usaremos estes dados para avaliar o pedido, criar o ambiente e falar com você sobre o teste e a contratação, por e-mail ou telefone. Detalhes na <a href="https://rudderpm.com.br/privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a>.</p>
         <button class="btn btn-b" type="submit" id="trial-enviar"><i class="ti ti-send"></i>Pedir meu teste</button>
         <div class="form-erro" id="trial-erro" role="alert"></div>
-        <p class="form-rod">Usamos estes dados só para criar e acompanhar o seu teste.</p>
       </form>
     </div>
   </div>
@@ -427,10 +427,9 @@ footer a:hover{color:#fff;}
 
 <script>
 (function () {
-  /* Durante a validação da landing, os pedidos vão para o banco de TESTE (staging).
-     Na virada para produção, trocar pelo endereço da produção. */
+  /* Os pedidos vão para o banco de produção (desde 03/12/2026). */
   var ENDPOINT = 'https://nfjdfuvrkdhpkhkkafsj.supabase.co/functions/v1/solicitar-trial';
-  var ACEITE_VERSAO = '2026-12-02'; // data da última atualização dos Termos
+  var ACEITE_VERSAO = '2026-12-11'; // data da última atualização dos Termos, da Política e do DPA (a mesma nas três)
 
   var form = document.getElementById('trial-form');
   if (!form) return;
