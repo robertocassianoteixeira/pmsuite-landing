@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Rudder PM — Gestão de portfólio de projetos e produtos</title>
-<meta name="description" content="Rudder PM: portfólio de projetos e produtos em um só lugar. Avanço de entrega, execução e tempo lado a lado, atualização direto com quem executa, custos, demandas e status report.">
+<title>Rudder PM: portfólio de projetos e produtos, atualizado por quem executa</title>
+<meta name="description" content="Fornecedores e responsáveis informam o andamento por um link, sem login. Você aprova as entregas e acompanha prazo, custo e status report num lugar só. Teste por 30 dias.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2215%22%20fill%3D%22%2313324F%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%2214%22%20width%3D%2228%22%20height%3D%229%22%20rx%3D%224.5%22%20fill%3D%22%234A9FE0%22%2F%3E%3Crect%20x%3D%2218%22%20y%3D%2227.5%22%20width%3D%2232%22%20height%3D%229%22%20rx%3D%224.5%22%20fill%3D%22%23F2A33A%22%2F%3E%3Crect%20x%3D%2228%22%20y%3D%2241%22%20width%3D%2220%22%20height%3D%229%22%20rx%3D%224.5%22%20fill%3D%22%233DBB6B%22%2F%3E%3Crect%20x%3D%2249.5%22%20y%3D%2241.5%22%20width%3D%227%22%20height%3D%227%22%20rx%3D%221.2%22%20transform%3D%22rotate(45%2053%2045)%22%20fill%3D%22%23fff%22%2F%3E%3C%2Fsvg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,7 +18,7 @@
   --bg:#fff;--bg2:#f7f7f5;--bg3:#f0efe9;--border:rgba(0,0,0,.1);
 }
 *{box-sizing:border-box;margin:0;padding:0;}
-html{scroll-behavior:smooth;}
+html{scroll-behavior:smooth;scroll-padding-top:72px;}  /* âncoras e foco param abaixo do cabeçalho fixo */
 body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;color:var(--text);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased;}
 a{color:var(--blue);}
 .wrap{max-width:1080px;margin:0 auto;padding:0 20px;}
@@ -41,41 +41,28 @@ header{background:var(--navy);position:sticky;top:0;z-index:50;}
 .menu a.lk{color:#c9d8e6;font-size:13.5px;text-decoration:none;}
 .menu a.lk:hover{color:#fff;}
 .menu .btn{padding:8px 16px;font-size:13.5px;}
+/* "Testar por 30 dias" é a ação principal do cabeçalho; "Entrar" vira link de texto */
+.acoes{display:flex;align-items:center;gap:18px;}
+.menu a.entrar{display:inline-flex;align-items:center;gap:5px;color:#c9d8e6;font-size:13.5px;text-decoration:none;padding:10px 2px;}
+.menu a.entrar:hover{color:#fff;text-decoration:underline;text-underline-offset:3px;}
 
 /* Hero */
 .hero{background:linear-gradient(180deg,var(--navy) 0%,var(--navy-d) 100%);color:#fff;padding:64px 0 72px;}
-.hero-g{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;}
 .eyebrow{font-size:12px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--amber);margin-bottom:14px;}
 .hero h1{font-size:40px;line-height:1.15;font-weight:700;letter-spacing:-.01em;margin-bottom:18px;}
 .hero p.lead{font-size:16.5px;color:#c9d8e6;max-width:520px;margin-bottom:28px;}
 .cta{display:flex;gap:12px;flex-wrap:wrap;}
 .note{font-size:12.5px;color:#93a9bd;margin-top:14px;}
+/* tranquilização e demonstração logo abaixo do botão */
+.cta-nota{font-size:12.5px;color:#93a9bd;margin-top:10px;}
+.cta-demo{font-size:13.5px;color:#c9d8e6;margin-top:4px;}
+.cta-demo a{color:#fff;text-decoration:underline;text-underline-offset:3px;}
 
-/* Painel ilustrativo */
-.panel{background:#fff;color:var(--text);border-radius:14px;padding:18px;box-shadow:0 18px 50px rgba(0,0,0,.35);}
-.panel-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:8px;}
-.panel-h b{font-size:14px;}
-.flag{font-size:11px;font-weight:600;padding:3px 10px;border-radius:12px;background:#FAEEDA;color:var(--amber-d);white-space:nowrap;}
-.kpi{border:1px solid var(--border);border-radius:10px;padding:12px 14px;margin-bottom:10px;}
-.kpi-t{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;color:var(--text2);margin-bottom:8px;}
-.kpi-t strong{font-size:20px;color:var(--text);}
-.bar{position:relative;height:9px;border-radius:5px;background:var(--bg3);}
-.bar i{position:absolute;left:0;top:0;bottom:0;border-radius:5px;}
-.bar .mk{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--text);}
-.bar .hj{position:absolute;top:-4px;bottom:-4px;width:0;border-left:2px dashed var(--text3);}
-.kpi-f{display:flex;gap:8px;margin-top:9px;font-size:11px;}
-.chip{padding:2px 8px;border-radius:6px;background:var(--bg2);color:var(--text2);}
-.chip.neg{background:#FCEBEB;color:var(--red);}
-.chip.pos{background:#EAF3DE;color:var(--green-d);}
-.cap{font-size:11px;color:var(--text3);margin-top:6px;text-align:center;}
-
-/* Mockup: primeira tela com o ciclo do projeto ao produto */
+/* Primeira tela com o ciclo do projeto ao produto */
 .hero.ciclo{padding:26px 0 26px;}
 .ciclo-top{max-width:1040px;margin:0 auto 24px;display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;text-align:left;}
 .ciclo-top h1{font-size:34px;line-height:1.18;margin-bottom:14px;}
 .ciclo-top p.lead{margin:0 0 18px;font-size:15px;max-width:none;}
-.ciclo-top p.lead strong{display:block;color:#fff;font-size:16.5px;margin-bottom:4px;}
-.ciclo-top p.lead br{display:none;}
 .ciclo-top .cta{justify-content:flex-start;}
 .bens{list-style:none;display:grid;gap:0;margin:0;border-left:2px solid rgba(242,163,58,.55);padding-left:22px;}
 .bens li{display:flex;gap:12px;align-items:flex-start;font-size:14.5px;line-height:1.5;color:#dbe6f0;padding:12px 0;border-top:1px solid rgba(255,255,255,.1);}
@@ -102,6 +89,20 @@ header{background:var(--navy);position:sticky;top:0;z-index:50;}
 .no.feito::after{background:var(--sky);}
 .no.prod.feito::after{background:var(--green);}
 .no:focus-visible{outline:2px solid var(--amber);outline-offset:2px;border-radius:6px;}
+/* seletor compacto do ciclo no celular (substitui a trilha que rolava para o lado) */
+.trilha-cel{display:none;grid-template-columns:44px 1fr 44px;align-items:center;gap:8px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:6px;}
+.tc-seta{width:44px;height:44px;border-radius:9px;border:0;background:rgba(255,255,255,.1);color:#fff;font-size:22px;display:flex;align-items:center;justify-content:center;cursor:pointer;}
+.tc-seta:hover{background:rgba(255,255,255,.18);}
+.tc-seta:focus-visible{outline:2px solid var(--amber);outline-offset:2px;}
+.tc-meio{text-align:center;min-width:0;}
+.tc-grupo{display:block;font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--sky);}
+.tc-grupo.prod{color:var(--green);}
+.tc-nome{display:block;font-size:16px;font-weight:700;color:#fff;line-height:1.3;}
+.tc-pontos{display:flex;justify-content:center;gap:6px;margin-top:6px;}
+.tc-pontos i{width:7px;height:7px;border-radius:50%;border:1.5px solid var(--sky);}
+.tc-pontos i.prod{border-color:var(--green);}
+.tc-pontos i.on{background:var(--sky);transform:scale(1.3);}
+.tc-pontos i.prod.on{background:var(--green);}
 .etapa{max-width:1040px;margin:16px auto 0;background:#fff;color:var(--text);border-radius:14px;box-shadow:0 18px 50px rgba(0,0,0,.35);display:grid;grid-template-columns:.92fr 1.08fr;gap:22px;padding:16px 16px 16px 24px;min-height:284px;align-items:stretch;}
 .etapa h2{font-size:24px;line-height:1.2;margin-bottom:14px;}
 .etapa{position:relative;overflow:hidden;}
@@ -135,11 +136,15 @@ header{background:var(--navy);position:sticky;top:0;z-index:50;}
 .sempre span{display:block;font-size:12px;line-height:1.45;color:#c9d8e6;}
 @media(max-width:860px){
   .ciclo-top .cta{justify-content:center;}
+  .ciclo-top .cta-nota,.ciclo-top .cta-demo{text-align:center;}
   .ciclo-top{grid-template-columns:1fr;gap:22px;}
   .ciclo-top h1{font-size:27px;}
-  .trilha{overflow-x:auto;padding-bottom:4px;}
-  .trilha-grupos,.trilha-linha{min-width:680px;}
+  /* no celular a trilha dá lugar ao seletor compacto; sem avanço automático, sem altura reservada */
+  .trilha{display:none;}
+  .trilha-cel{display:grid;}
+  .et-prog{display:none;}
   .etapa{grid-template-columns:1fr;gap:14px;padding:16px;min-height:0;}
+  .etapa-txt,.etapa-img{align-self:start;}
   .etapa h2{font-size:21px;}
   .etapa-img img{max-height:none;}
   .sempre{grid-template-columns:1fr;}
@@ -153,10 +158,6 @@ section{padding:72px 0;}
 .sh{max-width:680px;margin:0 auto 44px;text-align:center;}
 .sh h2{font-size:28px;line-height:1.25;font-weight:700;margin-bottom:12px;letter-spacing:-.005em;}
 .sh p{font-size:15.5px;color:var(--text2);}
-.grp{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text3);margin:34px 0 14px;display:flex;align-items:center;gap:10px;}
-.grp:first-of-type{margin-top:0;}
-.grp::before{content:"";width:22px;height:4px;border-radius:2px;background:var(--c,var(--sky));}
-.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
 .g2{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;}
 .card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:22px;}
 .ic{width:42px;height:42px;border-radius:10px;background:var(--blue-l);color:var(--blue);display:flex;align-items:center;justify-content:center;font-size:21px;margin-bottom:14px;}
@@ -170,6 +171,10 @@ section{padding:72px 0;}
 .num{width:36px;height:36px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex-shrink:0;}
 .step h3{font-size:15px;font-weight:600;margin-bottom:4px;}
 .step p{font-size:13.5px;color:var(--text2);}
+/* chamada depois de "Como funciona" */
+.cta-meio{max-width:700px;margin:28px auto 0;display:flex;align-items:center;justify-content:space-between;gap:18px;background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:18px 22px;}
+.cta-meio strong{display:block;font-size:15.5px;line-height:1.35;}
+.cta-meio span{display:block;font-size:13.5px;color:var(--text2);}
 
 /* Perfis */
 .role{display:flex;gap:14px;align-items:flex-start;}
@@ -226,36 +231,52 @@ section{padding:72px 0;}
 .form-ok{text-align:center;padding:26px 8px;}
 .form-ok i{font-size:44px;color:var(--green);}
 .form-ok h3{font-size:19px;margin:10px 0 8px;}
+.form-ok h3:focus{outline:none;}
 .form-ok p{font-size:14px;color:var(--text2);}
+.form-ok p+p{margin-top:8px;}
 .form-rod{font-size:12px;color:var(--text3);margin-top:12px;text-align:center;}
 
-/* CTA final e rodapé */
-.final{background:var(--navy);color:#fff;text-align:center;padding:68px 20px;}
-.final h2{font-size:28px;font-weight:700;margin-bottom:10px;}
-.final p{color:#c9d8e6;font-size:15.5px;margin-bottom:26px;}
+/* faixa final com "Quem faz" (fundo claro, para não emendar no azul do formulário) */
+.final{background:var(--bg2);color:var(--text);text-align:center;padding:60px 20px;border-top:1px solid var(--border);}
+.final .eyebrow{color:var(--blue);margin-bottom:10px;}
+.final h2{font-size:28px;font-weight:700;line-height:1.25;margin-bottom:10px;}
+.final p.txt{color:var(--text2);font-size:15.5px;max-width:620px;margin:0 auto 24px;}
 .final .cta{justify-content:center;}
+.final .cta-nota{color:var(--text2);}
+.final .cta-demo{color:var(--text2);}
+.final .cta-demo a{color:var(--blue);}
 footer{background:var(--navy-d);color:#93a9bd;padding:26px 0;font-size:12.5px;}
 .foot{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;}
-footer a{color:#c9d8e6;text-decoration:none;margin-left:16px;}
-footer a:first-child{margin-left:0;}
+footer a{color:#c9d8e6;text-decoration:none;}
+.foot-lk{display:flex;flex-wrap:wrap;gap:4px 16px;}  /* quebra a linha em telas estreitas */
 footer a:hover{color:#fff;}
 
 @media(max-width:860px){
-  .hero-g,.teste-g{grid-template-columns:1fr;}
-  .g3,.sec{grid-template-columns:1fr 1fr;}
+  .teste-g{grid-template-columns:1fr;}
+  .sec{grid-template-columns:1fr 1fr;}
+  .menu{gap:14px;}
   .menu a.lk{display:none;}
+  .acoes{gap:14px;}
+  .menu .btn{padding:8px 12px;font-size:13px;}
+  .menu .btn i,.menu a.entrar i{display:none;}
+  .brand{gap:8px;}
+  .brand svg{width:30px;height:30px;}
+  .brand .wm{font-size:18px;}
 }
 @media(max-width:560px){
-  .g3,.g2,.sec,.fg{grid-template-columns:1fr;}
+  .g2,.sec,.fg{grid-template-columns:1fr;}
   .teste{padding:52px 0;}
   .teste h2{font-size:23px;}
   .form{padding:18px;}
-  .hero{padding:44px 0 52px;}
-  .hero h1{font-size:30px;}
   .sh h2,.final h2{font-size:23px;}
   section{padding:52px 0;}
   .wrap{padding:0 16px;}
+  .cta-meio{flex-direction:column;align-items:stretch;text-align:center;}
 }
+@media(max-width:374px){
+  .brand .wm{display:none;}  /* em telas muito estreitas fica só o símbolo (o link tem aria-label) */
+}
+
 </style>
 </head>
 <body>
@@ -266,12 +287,15 @@ footer a:hover{color:#fff;}
       <svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#0C2238"/><rect x="10" y="14" width="28" height="9" rx="4.5" fill="#4A9FE0"/><rect x="18" y="27.5" width="32" height="9" rx="4.5" fill="#F2A33A"/><rect x="28" y="41" width="20" height="9" rx="4.5" fill="#3DBB6B"/><rect x="49.5" y="41.5" width="7" height="7" rx="1.2" transform="rotate(45 53 45)" fill="#fff"/></svg>
       <span class="wm">Rudder<span>PM</span></span>
     </a>
-    <nav class="menu">
+    <nav class="menu" aria-label="Principal">
       <a class="lk" href="#ciclo">Funcionalidades</a>
       <a class="lk" href="#como-funciona">Como funciona</a>
       <a class="lk" href="#para-quem">Para quem é</a>
       <a class="lk" href="#seguranca">Segurança</a>
-      <a class="btn btn-s" href="https://rudderpm.com.br/"><i class="ti ti-login-2"></i>Entrar</a>
+      <span class="acoes">
+        <a class="entrar" href="https://rudderpm.com.br/"><i class="ti ti-login-2" aria-hidden="true"></i>Entrar</a>
+        <a class="btn btn-p" href="#teste"><i class="ti ti-rocket" aria-hidden="true"></i>Testar por 30 dias</a>
+      </span>
     </nav>
   </div>
 </header>
@@ -280,17 +304,23 @@ footer a:hover{color:#fff;}
   <div class="wrap">
     <div class="ciclo-top">
       <div class="ct-l">
-      <p class="eyebrow">Do projeto ao produto</p>
-      <h1>Gestão de portfólio de projetos e produtos em um só lugar</h1>
-      <p class="lead"><strong>Menos reunião de status = Maior produtividade e controle.</strong><br>Quem executa atualiza direto no sistema, o PMO e o PO configuram as rotinas e monitoram, e a direção acompanha tudo em tempo real.</p>
-      <div class="cta">
-        <a class="btn btn-p" href="#teste"><i class="ti ti-rocket"></i>Testar por 30 dias</a>
-      </div>
+        <div>
+          <p class="eyebrow">Portfólio de projetos e produtos</p>
+          <h1>Seus fornecedores atualizam o andamento. Você aprova e acompanha o portfólio.</h1>
+          <p class="lead">Cada responsável, da sua equipe ou de um fornecedor, recebe um link e informa o andamento, sem usuário, sem senha e sem ocupar licença. A entrega só conta depois de aprovada, e a diretoria vê prazo, custo e entregas num lugar só.</p>
+        </div>
+        <div class="cta">
+          <a class="btn btn-p" href="#teste"><i class="ti ti-rocket" aria-hidden="true"></i>Testar por 30 dias</a>
+        </div>
+        <div style="margin-top:8px;">
+          <p class="cta-nota">Sem cartão de crédito. Resposta em até 1 dia útil.</p>
+          <p class="cta-demo">Prefere conversar antes? <a href="mailto:contato@rudderpm.com.br?subject=Demonstra%C3%A7%C3%A3o%20do%20Rudder%20PM">Peça uma demonstração de 30 minutos</a></p>
+        </div>
       </div>
       <ul class="bens">
-        <li><i class="ti ti-filter"></i><span>Organize a entrada de projetos e a evolução dos produtos, com critérios de priorização e fluxos de aprovação nas regras da sua empresa.</span></li>
-        <li><i class="ti ti-activity"></i><span>Acompanhe em tempo real o andamento, a execução dos custos e o retorno dos investimentos.</span></li>
-        <li><i class="ti ti-road"></i><span>Monitore a evolução do seu portfólio de produtos, do roadmap à receita.</span></li>
+        <li><i class="ti ti-link" aria-hidden="true"></i><span>Quem executa atualiza por um link, sem login e sem ocupar licença. Você aprova as entregas e os replanejamentos.</span></li>
+        <li><i class="ti ti-activity" aria-hidden="true"></i><span>Acompanhe o andamento, o custo orçado e pago e o retorno de cada investimento, sem montar apresentação.</span></li>
+        <li><i class="ti ti-filter" aria-hidden="true"></i><span>Organize a entrada de projetos e a evolução dos produtos, com os critérios de priorização e as aprovações da sua empresa.</span></li>
       </ul>
     </div>
 
@@ -302,7 +332,17 @@ footer a:hover{color:#fff;}
       <div class="trilha-linha" id="trilha"></div>
     </div>
 
-    <div class="etapa" id="etapa" role="tabpanel">
+    <div class="trilha-cel">
+      <button class="tc-seta" id="tc-ant" type="button" aria-controls="etapa" aria-label="Etapa anterior"><i class="ti ti-chevron-left" aria-hidden="true"></i></button>
+      <div class="tc-meio" aria-live="polite">
+        <span class="tc-grupo" id="tc-grupo"></span>
+        <strong class="tc-nome" id="tc-nome"></strong>
+        <span class="tc-pontos" id="tc-pontos" aria-hidden="true"></span>
+      </div>
+      <button class="tc-seta" id="tc-prox" type="button" aria-controls="etapa" aria-label="Próxima etapa"><i class="ti ti-chevron-right" aria-hidden="true"></i></button>
+    </div>
+
+    <div class="etapa" id="etapa" role="tabpanel" aria-labelledby="et-t">
       <div class="et-prog" id="et-prog" aria-hidden="true"><i></i></div>
       <div class="etapa-txt">
         <h2 id="et-t"></h2>
@@ -317,7 +357,7 @@ footer a:hover{color:#fff;}
       <div><i class="ti ti-sparkles"></i><div><strong>Insights com IA</strong><span>Um resumo executivo do projeto: situação atual, riscos, recomendações e próximos passos.</span></div></div>
       <div><i class="ti ti-mail-fast"></i><div><strong>Fila diária por e-mail</strong><span>O PMO e o PO recebem o que entrou na fila e depende deles: aprovações, replanejamentos, propostas e demandas.</span></div></div>
     </div>
-    <p class="note" style="text-align:center;">Sem cartão de crédito. 100% web, em português. Telas do sistema, com dados de demonstração.</p>
+    <p class="note" style="text-align:center;">Telas do sistema, com dados de demonstração.</p>
   </div>
 </div>
 
@@ -333,6 +373,10 @@ footer a:hover{color:#fff;}
       <div class="step"><div class="num">3</div><div><h3>O responsável atualiza</h3><p>Pelo link da rodada ou pelo painel dele, informa o percentual realizado, a etapa, comentários e, se precisar, propõe um novo prazo.</p></div></div>
       <div class="step"><div class="num">4</div><div><h3>Você aprova e acompanha</h3><p>Aprove as entregas e os replanejamentos. O portfólio, os alertas e o custo se atualizam na hora.</p></div></div>
       <div class="step"><div class="num">5</div><div><h3>Leve para a reunião</h3><p>Gere o status report em PDF, abra o Gantt por fornecedor / área ou coloque o modo painel na TV.</p></div></div>
+    </div>
+    <div class="cta-meio">
+      <div><strong>Quer ver isso com os seus projetos?</strong><span>Importe o seu cronograma do Excel no teste. Resposta em até 1 dia útil.</span></div>
+      <a class="btn btn-p" href="#teste"><i class="ti ti-rocket" aria-hidden="true"></i>Testar por 30 dias</a>
     </div>
   </div>
 </section>
@@ -369,16 +413,21 @@ footer a:hover{color:#fff;}
   </div>
 </section>
 
-<section>
+<section id="faq">
   <div class="wrap">
     <div class="sh"><h2>Perguntas frequentes</h2></div>
     <div class="faq">
+      <details><summary>Quanto custa?</summary><p>O Rudder PM é contratado por empresa, em plano mensal ou anual. Fornecedores que atualizam as atividades pelo link não ocupam licença. A proposta é enviada durante o teste, e nada é cobrado sem a sua concordância.</p></details>
+      <details><summary>Como começo a usar?</summary><p>Preencha o <a href="#teste">pedido de teste</a>. Conferimos os dados e respondemos em até 1 dia útil. Se o pedido for aprovado, criamos o ambiente da sua empresa com 30 dias de teste e enviamos o acesso ao e-mail informado.</p></details>
+      <details><summary>O que acontece quando os 30 dias terminam?</summary><p>Nada é apagado e nada é cobrado automaticamente. Você e os demais usuários continuam entrando e usando o que já está cadastrado. Sem contratar um plano, não dá para ativar projeto ou produto novo, cadastrar usuário nem gerar Insights com IA. Se ninguém da empresa entrar por 6 meses, o ambiente é excluído; você também pode pedir a exclusão antes.</p></details>
       <details><summary>Preciso instalar alguma coisa?</summary><p>Não. O Rudder PM funciona no navegador, no computador ou no celular.</p></details>
       <details><summary>O responsável pela atividade precisa de usuário e senha?</summary><p>Não. Ele atualiza pelo link recebido por e-mail. Para ver todas as atividades dele em um só lugar, entra no painel do responsável com um código enviado por e-mail e o app autenticador, também sem senha.</p></details>
+      <details><summary>Fornecedores externos podem participar?</summary><p>Sim. Eles entram como responsáveis pelas atividades, veem só o que está em seu nome e não ocupam uma licença de usuário.</p></details>
       <details><summary>Consigo aproveitar o cronograma que já tenho no Excel?</summary><p>Sim. Você importa a planilha e confere o resultado antes de confirmar. Depois, também pode atualizar várias atividades de uma vez pelo Excel.</p></details>
       <details><summary>Serve para produtos, e não só para projetos?</summary><p>Sim. Produtos têm roadmap de atividades, sprints, demandas e receita, e aparecem no mesmo portfólio dos projetos.</p></details>
-      <details><summary>Como começo a usar?</summary><p>Preencha o <a href="#teste">pedido de teste</a>. Conferimos os dados, criamos o ambiente da sua empresa com 30 dias de teste e enviamos o acesso ao e-mail informado.</p></details>
-      <details><summary>Fornecedores externos podem participar?</summary><p>Sim. Eles entram como responsáveis pelas atividades, veem só o que está em seu nome e não ocupam uma licença de usuário.</p></details>
+      <details><summary>O que consigo exportar do Rudder PM?</summary><p>As atividades de cada projeto ou produto, com as atualizações e as observações, saem em Excel. Como apoio, o status report e o Gantt saem em PDF, e o Gantt também em imagem. Custos, receitas, demandas e cadastros não são exportados.</p></details>
+      <details><summary>Como funciona o suporte?</summary><p>Por e-mail, em <a href="mailto:contato@rudderpm.com.br">contato@rudderpm.com.br</a>, em dias úteis, das 9h às 18h (horário de Brasília). Cada tela do sistema também tem ajuda própria, por perfil.</p></details>
+      <details><summary>Quem faz o Rudder PM?</summary><p>O Rudder PM é desenvolvido e mantido pela RCT IT Consulting. Dúvidas e sugestões são respondidas pela própria equipe que cuida do sistema.</p></details>
     </div>
   </div>
 </section>
@@ -387,13 +436,14 @@ footer a:hover{color:#fff;}
   <div class="wrap teste-g">
     <div>
       <h2>Teste o Rudder PM por 30 dias</h2>
-      <p class="lead">Conte quem é a sua empresa. Conferimos os dados, criamos o ambiente e enviamos o acesso ao e-mail informado.</p>
+      <p class="lead">Conte quem é a sua empresa. Conferimos os dados e respondemos em até 1 dia útil. Se o pedido for aprovado, criamos o ambiente e enviamos o acesso ao e-mail informado.</p>
       <ul>
         <li><i class="ti ti-circle-check"></i><span>Sem cartão de crédito e sem instalação.</span></li>
         <li><i class="ti ti-circle-check"></i><span>Ambiente só da sua empresa, com os seus projetos e produtos.</span></li>
         <li><i class="ti ti-circle-check"></i><span>Apoio na configuração inicial, em português.</span></li>
+        <li><i class="ti ti-circle-check"></i><span>No fim dos 30 dias nada é apagado nem cobrado automaticamente.</span></li>
       </ul>
-      <p class="alt-c">Prefere ver uma demonstração antes? <a href="mailto:contato@rudderpm.com.br?subject=Demonstra%C3%A7%C3%A3o%20do%20Rudder%20PM">Fale com a gente</a>. Já é cliente? <a href="https://rudderpm.com.br/">Entrar</a>.</p>
+      <p class="alt-c">Prefere conversar antes? Escreva para <a href="mailto:contato@rudderpm.com.br?subject=Demonstra%C3%A7%C3%A3o%20do%20Rudder%20PM">contato@rudderpm.com.br</a> e marcamos 30 minutos. Já é cliente? <a href="https://rudderpm.com.br/">Entrar</a>.</p>
     </div>
     <div class="form" id="trial-box">
       <form id="trial-form" novalidate>
@@ -418,10 +468,21 @@ footer a:hover{color:#fff;}
   </div>
 </div>
 
+<div class="final">
+  <div class="wrap">
+    <p class="eyebrow">Quem faz o Rudder PM</p>
+    <h2>Você fala direto com quem constrói o produto</h2>
+    <p class="txt">O Rudder PM é desenvolvido e mantido pela RCT IT Consulting. Dúvidas, suporte e sugestões chegam a quem constrói o sistema, pelo e-mail <a href="mailto:contato@rudderpm.com.br">contato@rudderpm.com.br</a>.</p>
+    <div class="cta"><a class="btn btn-p" href="#teste"><i class="ti ti-rocket" aria-hidden="true"></i>Testar por 30 dias</a></div>
+    <p class="cta-nota">Sem cartão de crédito. Resposta em até 1 dia útil.</p>
+    <p class="cta-demo">Prefere conversar antes? <a href="mailto:contato@rudderpm.com.br?subject=Demonstra%C3%A7%C3%A3o%20do%20Rudder%20PM">Peça uma demonstração de 30 minutos</a></p>
+  </div>
+</div>
+
 <footer>
   <div class="wrap foot">
-    <span>© 2026 Rudder PM · Gestão de portfólio de projetos e produtos</span>
-    <span><a href="https://rudderpm.com.br/termos.html">Termos</a><a href="https://rudderpm.com.br/privacidade.html">Privacidade</a><a href="https://rudderpm.com.br/dpa.html">DPA</a><a href="mailto:contato@rudderpm.com.br">contato@rudderpm.com.br</a></span>
+    <span>© 2026 Rudder PM, um produto da RCT IT Consulting Ltda. · CNPJ 59.949.319/0001-00 · Passo Fundo/RS</span>
+    <span class="foot-lk"><a href="https://rudderpm.com.br/termos.html">Termos</a><a href="https://rudderpm.com.br/privacidade.html">Privacidade</a><a href="https://rudderpm.com.br/dpa.html">DPA</a><a href="mailto:contato@rudderpm.com.br">contato@rudderpm.com.br</a></span>
   </div>
 </footer>
 
@@ -429,7 +490,7 @@ footer a:hover{color:#fff;}
 (function () {
   /* Os pedidos vão para o banco de produção (desde 03/12/2026). */
   var ENDPOINT = 'https://nfjdfuvrkdhpkhkkafsj.supabase.co/functions/v1/solicitar-trial';
-  var ACEITE_VERSAO = '2026-12-11'; // data da última atualização dos Termos, da Política e do DPA (a mesma nas três)
+  var ACEITE_VERSAO = '2026-12-17'; // data da última atualização dos Termos, da Política e do DPA (a mesma nas três)
 
   var form = document.getElementById('trial-form');
   if (!form) return;
@@ -484,9 +545,27 @@ footer a:hover{color:#fff;}
     if (e.length > 200 || e.indexOf('..') >= 0) return false;
     return /^[a-z0-9_%+-]+(\.[a-z0-9_%+-]+)*@([a-z0-9]([a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}$/.test(e);
   }
+  /* Acessibilidade: cada mensagem e dica ganha id; o campo aponta para a dica sempre e para a
+     mensagem de erro só quando está marcado, com aria-invalid. Nada disso muda o visual. */
+  [].forEach.call(form.querySelectorAll('.f[data-c]'), function (f) {
+    var c = f.getAttribute('data-c'), m = f.querySelector('.msg'), d = f.querySelector('.dica');
+    if (m) m.id = 'msg-' + c;
+    if (d) d.id = 'dica-' + c;
+    var inp = f.querySelector('input,select');
+    if (inp && d) inp.setAttribute('aria-describedby', d.id);
+  });
   function marcar(campo, sim) {
     var f = form.querySelector('.f[data-c="' + campo + '"]');
-    if (f) f.classList.toggle('erro', !!sim);
+    if (!f) return f;
+    f.classList.toggle('erro', !!sim);
+    var inp = f.querySelector('input,select'), m = f.querySelector('.msg'), d = f.querySelector('.dica');
+    if (inp) {
+      var ids = [];
+      if (sim && m) ids.push(m.id);
+      if (d) ids.push(d.id);
+      if (ids.length) inp.setAttribute('aria-describedby', ids.join(' ')); else inp.removeAttribute('aria-describedby');
+      if (sim) inp.setAttribute('aria-invalid', 'true'); else inp.removeAttribute('aria-invalid');
+    }
     return f;
   }
   function avisar(msg) { erro.textContent = msg || ''; erro.style.display = msg ? 'block' : 'none'; }
@@ -516,9 +595,22 @@ footer a:hover{color:#fff;}
   conferirAoSair('t-email', 'email', emailValido);
   form.addEventListener('input', function (ev) {
     var f = ev.target.closest ? ev.target.closest('.f') : null;
-    if (f) f.classList.remove('erro');
+    if (f && f.getAttribute('data-c')) marcar(f.getAttribute('data-c'), false);
     avisar('');
   });
+
+  /* Tela de sucesso: prazo, próximo passo e dica do spam; o foco vai para o título */
+  function sucesso(email) {
+    var box = document.getElementById('trial-box');
+    box.innerHTML =
+      '<div class="form-ok" role="status"><i class="ti ti-circle-check" aria-hidden="true"></i>' +
+      '<h3 id="ok-t" tabindex="-1">Pedido recebido</h3>' +
+      '<p>Respondemos em até 1 dia útil, no e-mail <b></b>. Se o pedido for aprovado, você recebe ali o acesso ao ambiente da sua empresa.</p>' +
+      '<p>Não chegou nada? Confira a caixa de spam ou escreva para <a href="mailto:contato@rudderpm.com.br">contato@rudderpm.com.br</a>.</p></div>';
+    box.querySelector('b').textContent = email;
+    box.scrollIntoView({ block: 'start' });   // respeita o scroll-padding-top: a tela de sucesso fica abaixo do cabeçalho
+    document.getElementById('ok-t').focus({ preventScroll: true });
+  }
 
   form.addEventListener('submit', function (ev) {
     ev.preventDefault();
@@ -546,6 +638,7 @@ footer a:hover{color:#fff;}
     if (!d.aceite) ruins.push('aceite');
     ['empresa_nome', 'cnpj', 'telefone', 'responsavel_nome', 'email', 'aceite'].forEach(function (c) { marcar(c, ruins.indexOf(c) >= 0); });
     if (ruins.length) {
+      if (ruins.length > 1) avisar('Corrija os ' + ruins.length + ' campos marcados.');   // resumo quando há mais de um erro
       var prim = marcar(ruins[0], true);
       var inp = prim && prim.querySelector('input,select');
       if (inp) inp.focus();
@@ -558,10 +651,7 @@ footer a:hover{color:#fff;}
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { status: r.status, corpo: j }; }); })
       .then(function (r) {
         if (r.status === 200 && r.corpo && r.corpo.ok) {
-          document.getElementById('trial-box').innerHTML =
-            '<div class="form-ok" role="status"><i class="ti ti-circle-check"></i><h3>Pedido recebido</h3>' +
-            '<p>Vamos conferir os dados e enviar o acesso para <b></b>. Se precisar, escreva para <a href="mailto:contato@rudderpm.com.br">contato@rudderpm.com.br</a>.</p></div>';
-          document.querySelector('#trial-box b').textContent = d.email;
+          sucesso(d.email);
           return;
         }
         btn.disabled = false; btn.innerHTML = rotulo;
@@ -582,8 +672,9 @@ footer a:hover{color:#fff;}
 </script>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Tela do sistema ampliada"><div class="lb-c"><button type="button" id="lb-x" class="lb-x" aria-label="Fechar">&times;</button><img id="lb-img" alt=""><p id="lb-t"></p></div></div>
 <script>
-/* Mockup: ciclo do projeto ao produto na primeira tela */
+/* Ciclo do projeto ao produto na primeira tela */
 (function () {
+  var IMG = 'img/ciclo/';
   var E = [
     { n: 'Solicitação', t: 'O pedido entra por um funil, não por e‑mail', f: [['ti-forms', 'Pedido por formulário', 'As áreas pedem melhorias e projetos novos e acompanham a resposta em Minhas Solicitações.'], ['ti-filter', 'Funil por porte', 'Pelo custo e pelo prazo, o pedido cai numa faixa (P, M ou G) e percorre só as etapas de avaliação que o porte exige, até a decisão de investir.']],
       img: '1-solicitacao', alt: 'Funil de solicitações de novos projetos, com faixa e fase de cada pedido' },
@@ -602,6 +693,7 @@ footer a:hover{color:#fff;}
     { n: 'Receita', prod: 1, t: 'E depois da entrega, quem acompanha o retorno?', f: [['ti-target-arrow', 'Receita do produto', 'A receita é lançada mês a mês, com a meta definida com antecedência.'], ['ti-chart-bar', 'Meta x realizado', 'O atingimento aparece mês a mês e no acumulado de 12 meses.']],
       img: '8-receita', alt: 'Receita do produto mês a mês, meta contra realizado' }
   ];
+  var INICIO = 2;   // o ciclo abre em "Execução", onde está o link do fornecedor
   var trilha = document.getElementById('trilha'); if (!trilha) return;
   var esc = function (v) { return String(v).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   E.forEach(function (e, i) {
@@ -610,6 +702,13 @@ footer a:hover{color:#fff;}
     b.addEventListener('click', function () { parar(); mostrar(i); });
     trilha.appendChild(b);
   });
+  var pontos = document.getElementById('tc-pontos');
+  E.forEach(function (e) { var p = document.createElement('i'); if (e.prod) p.className = 'prod'; pontos.appendChild(p); });
+
+  var im = document.getElementById('et-img');
+  // deixa carregadas a etapa seguinte e a anterior (avanço automático e setas do celular)
+  var pre = {};
+  function preCarregar(k) { var e = E[(k + E.length) % E.length]; if (!pre[e.img]) { pre[e.img] = new Image(); pre[e.img].src = IMG + e.img + '.png'; } }
 
   var atual = -1;
   function mostrar(i) {
@@ -620,52 +719,45 @@ footer a:hover{color:#fff;}
     document.getElementById('etapa').classList.toggle('prod', !!e.prod);
     document.getElementById('et-t').textContent = e.t;
     document.getElementById('et-f').innerHTML = e.f.map(function (x) { return '<li><i class="ti ' + x[0] + '"></i><div><strong>' + esc(x[1]) + '</strong><span>' + esc(x[2]) + '</span></div></li>'; }).join('');
-    var im = document.getElementById('et-img'); im.src = 'img/ciclo/' + e.img + '.png'; im.alt = e.alt;
+    im.src = IMG + e.img + '.png'; im.alt = e.alt;
+    // seletor do celular
+    var g = document.getElementById('tc-grupo');
+    g.textContent = (e.prod ? 'Produto' : 'Projeto') + ' · etapa ' + (i + 1) + ' de ' + E.length;
+    g.classList.toggle('prod', !!e.prod);
+    document.getElementById('tc-nome').textContent = e.n;
+    [].forEach.call(pontos.children, function (p, k) { p.classList.toggle('on', k === i); });
+    preCarregar(i + 1); preCarregar(i - 1);
   }
-  // Avanço automático: as etapas passam sozinhas até a pessoa clicar em uma delas (ou ampliar uma tela).
-  // Com o mouse em cima do cartão, ou com a primeira tela fora da vista, o avanço espera.
+  // Avanço automático só no computador: as etapas passam sozinhas até a pessoa clicar em uma delas (ou ampliar uma tela).
+  // No celular não há avanço automático (as setas do seletor fazem a troca), então não é preciso reservar altura.
   var TEMPO = 8000, clicou = false, sobre = false, visivel = true, desde = 0, gasto = 0;
   var cartao = document.getElementById('etapa'), barra = document.getElementById('et-prog');
+  var celular = window.matchMedia ? window.matchMedia('(max-width: 860px)') : { matches: false };
   function parar() { clicou = true; if (barra) barra.style.display = 'none'; }
-  mostrar(0);
-  E.forEach(function (e) { var p = new Image(); p.src = 'img/ciclo/' + e.img + '.png'; });   // já deixa as outras carregadas
+  mostrar(INICIO);
+  document.getElementById('tc-ant').addEventListener('click', function () { parar(); mostrar((atual + E.length - 1) % E.length); });
+  document.getElementById('tc-prox').addEventListener('click', function () { parar(); mostrar((atual + 1) % E.length); });
   var lb = document.getElementById('lb'), lbi = document.getElementById('lb-img');
   function fechar() { lb.classList.remove('on'); }
   document.getElementById('et-zoom').addEventListener('click', function () {
-    parar(); lbi.src = document.getElementById('et-img').src; lbi.alt = E[atual].alt;
+    parar(); lbi.src = im.src; lbi.alt = E[atual].alt;
     document.getElementById('lb-t').textContent = E[atual].n + ': ' + E[atual].alt;
     lb.classList.add('on'); document.getElementById('lb-x').focus();
   });
   lb.addEventListener('click', function (ev) { if (ev.target === lb || ev.target.id === 'lb-x') fechar(); });
   document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') fechar(); });
   var calmo = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // No celular a altura do cartão muda de etapa para etapa: reserva a maior, para a página não pular a cada troca
-  function reservaAltura() {
-    cartao.style.minHeight = '';
-    if (clicou || calmo || !window.matchMedia || window.matchMedia('(min-width: 861px)').matches) return;
-    var era = atual, maior = 0;
-    for (var k = 0; k < E.length; k++) { mostrar(k); maior = Math.max(maior, cartao.offsetHeight); }
-    mostrar(era);
-    cartao.style.minHeight = maior + 'px';
-  }
-  // mantém a etapa ativa à vista na linha do tempo, quando ela rola para o lado (celular)
-  function centraNo() {
-    var cx = document.querySelector('.trilha'), no = trilha.querySelectorAll('.no')[atual];
-    if (cx && no && cx.scrollWidth > cx.clientWidth) cx.scrollLeft = no.offsetLeft - (cx.clientWidth - no.offsetWidth) / 2;
-  }
   if (calmo) { parar(); } else {
     cartao.addEventListener('mouseenter', function () { sobre = true; });
     cartao.addEventListener('mouseleave', function () { sobre = false; });
     if ('IntersectionObserver' in window) new IntersectionObserver(function (v) { visivel = v[0].isIntersecting; }, { threshold: .35 }).observe(cartao);
-    window.addEventListener('load', reservaAltura);
-    var rz; window.addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(reservaAltura, 200); });
     desde = Date.now();
     setInterval(function () {
       var agora = Date.now();
       if (clicou) return;
-      if (!sobre && visivel && !document.hidden && !lb.classList.contains('on')) gasto += agora - desde;
+      if (!celular.matches && !sobre && visivel && !document.hidden && !lb.classList.contains('on')) gasto += agora - desde;
       desde = agora;
-      if (gasto >= TEMPO) { gasto = 0; mostrar((atual + 1) % E.length); centraNo(); }
+      if (gasto >= TEMPO) { gasto = 0; mostrar((atual + 1) % E.length); }
       if (barra) barra.firstChild.style.width = Math.min(100, gasto / TEMPO * 100) + '%';
     }, 100);
   }
